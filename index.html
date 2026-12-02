@@ -251,9 +251,6 @@
   </main>
 
   <aside class="panel" id="panel">
-    <div class="mode"><span>Mode</span>
-      <div class="seg" id="modeSeg"><button class="on" data-v="simple" type="button">Simple</button><button data-v="adv" type="button">Advanced</button></div>
-    </div>
 
     <section class="sec open" id="s-cursor">
       <button class="sec-h" type="button"><span>Cursor</span><span class="sp"></span><span class="chev"></span></button>
@@ -334,11 +331,10 @@
         <button class="pill wide" id="exp-cur" type="button" disabled>Download .cur (one cursor)</button>
         <button class="pill wide" id="exp-ani" type="button" disabled>Download .ani (animated)</button>
         <button class="pill wide solid" id="exp-pack" type="button" disabled>Download Windows pack (.zip)</button>
-        <small>The pack has 10 cursors (pointer, link, text, precision, busy and more) plus an Install.inf for Windows. Animated .ani needs an effect (Advanced, Animation) or a GIF.</small>
+        <small>The pack has 10 cursors (pointer, link, text, precision, busy and more) plus an Install.inf for Windows. Animated .ani needs an effect (Animation section) or a GIF.</small>
       </div></div>
     </section>
 
-    <div class="adv" id="adv" inert><div class="adv-in">
       <section class="sec" id="s-adjust">
         <button class="sec-h" type="button"><span>Adjust</span><span class="sp"></span><span class="chev"></span></button>
         <div class="sec-b"><div class="sec-in">
@@ -373,7 +369,6 @@
           </div>
         </div></div>
       </section>
-    </div></div>
   </aside>
 
   <footer class="status">
@@ -1130,8 +1125,6 @@ function bindSeg(el, onPick) {
 }
 bindSeg($('olSeg'), v => { look.ol.style = v; syncUI(); draw(); commitSoon(); });
 bindSeg($('bgSeg'), v => { work.dataset.bg = v; });
-// Simple = the basics. Advanced = the basics plus Adjust, Backdrop, Animation and View, easing in and out.
-bindSeg($('modeSeg'), v => { const adv = v === 'adv'; $('adv').classList.toggle('open', adv); $('adv').inert = !adv; });
 
 // accordion panels
 qa('.sec').forEach(sec => { sec.querySelector('.sec-b').inert = !sec.classList.contains('open'); });
