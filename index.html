@@ -18,15 +18,15 @@
   small { color:var(--mute); font-size:12px; }
 
   /* ---------- app shell ---------- */
-  .app { display:grid; height:100vh; height:100dvh; grid-template-columns:54px minmax(0,1fr) 330px; grid-template-rows:54px minmax(0,1fr) 30px; grid-template-areas:"top top top" "tools work panel" "status status status"; animation:fade .9s var(--ease); }
+  .app { display:grid; height:100vh; height:100dvh; grid-template-columns:54px minmax(0,1fr) 340px; grid-template-rows:54px minmax(0,1fr) 30px; grid-template-areas:"top top top" "tools work panel" "status status status"; animation:fade .9s var(--ease); }
   @keyframes fade { from { opacity:0; } }
-  .top { grid-area:top; display:flex; align-items:center; gap:14px; padding:0 14px 0 18px; border-bottom:1px solid var(--line); background:var(--panel); }
+  .top { grid-area:top; display:flex; align-items:center; gap:10px; padding:0 14px 0 18px; border-bottom:1px solid var(--line); background:var(--panel); overflow-x:auto; scrollbar-width:none; }
   .tools { grid-area:tools; display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 0; border-right:1px solid var(--line); background:var(--panel); }
   .work { grid-area:work; position:relative; display:flex; overflow:auto; background-color:var(--bg); background-image:radial-gradient(#1f1f24 1px,transparent 1px); background-size:22px 22px; transition:background-color .6s var(--inout); }
   .panel { grid-area:panel; overflow-y:auto; overflow-x:hidden; border-left:1px solid var(--line); background:var(--panel); scrollbar-width:thin; scrollbar-color:var(--line) transparent; }
   .status { grid-area:status; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 14px; border-top:1px solid var(--line); background:var(--panel); color:var(--mute); font-size:12px; font-variant-numeric:tabular-nums; }
   @media (max-width:860px) {
-    .app { grid-template-columns:minmax(0,1fr); grid-template-rows:50px 44px minmax(0,44%) minmax(0,1fr) 28px; grid-template-areas:"top" "tools" "work" "panel" "status"; }
+    .app { grid-template-columns:minmax(0,1fr); grid-template-rows:50px 44px minmax(0,42%) minmax(0,1fr) 28px; grid-template-areas:"top" "tools" "work" "panel" "status"; }
     .tools { flex-direction:row; justify-content:center; padding:0; border-right:0; border-bottom:1px solid var(--line); }
     .panel { border-left:0; border-top:1px solid var(--line); }
     .fname { display:none; }
@@ -34,23 +34,24 @@
 
   /* ---------- top bar ---------- */
   .brand { font-weight:700; letter-spacing:-.01em; font-size:15px; }
-  .fname { color:var(--mute); flex:1; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .spacer { flex:1; }
-  .ib { width:34px; height:34px; display:grid; place-items:center; border-radius:10px; border:1px solid transparent; background:none; cursor:pointer; color:var(--mute); transition:background .3s, color .3s, transform .4s var(--ease), opacity .3s; }
+  .fname { color:var(--mute); flex:1; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:40px; }
+  .ib { width:34px; height:34px; flex:none; display:grid; place-items:center; border-radius:10px; border:1px solid transparent; background:none; cursor:pointer; color:var(--mute); transition:background .3s, color .3s, transform .4s var(--ease), opacity .3s; }
   .ib:hover:not(:disabled) { background:var(--raise); color:var(--ink); }
   .ib:active:not(:disabled) { transform:scale(.92); }
   .ib:disabled { opacity:.3; cursor:default; }
   .ib svg, .tool svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
-  .pill { border:1px solid var(--line); background:none; border-radius:999px; padding:8px 16px; cursor:pointer; transition:background .3s, border-color .3s, transform .4s var(--ease); }
-  .pill:hover { background:var(--raise); border-color:var(--mute); }
-  .pill:active { transform:scale(.97); }
-  #dl { background:var(--ink); color:var(--bg); border:0; font-weight:600; transition:transform .5s var(--ease), opacity .3s, background .4s, color .4s; }
-  #dl:hover:not(:disabled) { background:#fff; transform:translateY(-1px); }
-  #dl:disabled { opacity:.25; cursor:not-allowed; }
-  #dl.done { background:#32d74b; color:#04210d; }
+  .pill { flex:none; white-space:nowrap; border:1px solid var(--line); background:none; border-radius:999px; padding:8px 16px; cursor:pointer; transition:background .3s, border-color .3s, transform .4s var(--ease), color .4s, opacity .3s; }
+  .pill:hover:not(:disabled) { background:var(--raise); border-color:var(--mute); }
+  .pill:active:not(:disabled) { transform:scale(.97); }
+  .pill:disabled { opacity:.3; cursor:not-allowed; }
+  .pill.solid, #dl { background:var(--ink); color:var(--bg); border:0; font-weight:600; }
+  .pill.solid:hover:not(:disabled), #dl:hover:not(:disabled) { background:#fff; transform:translateY(-1px); }
+  .pill.done, #dl.done { background:#32d74b !important; color:#04210d !important; border-color:#32d74b; }
+  .pill.sm { padding:7px 14px; }
+  .pill.wide { width:100%; margin-bottom:8px; text-align:center; }
 
   /* ---------- tool rail ---------- */
-  .tool { position:relative; width:40px; height:40px; display:grid; place-items:center; border-radius:11px; border:0; background:none; color:var(--mute); cursor:pointer; transition:background .3s, color .3s, transform .4s var(--ease); }
+  .tool { position:relative; width:40px; height:40px; flex:none; display:grid; place-items:center; border-radius:11px; border:0; background:none; color:var(--mute); cursor:pointer; transition:background .3s, color .3s, transform .4s var(--ease); }
   .tool:hover { background:var(--raise); color:var(--ink); }
   .tool:active { transform:scale(.92); }
   .tool.on { background:var(--raise); color:var(--ink); box-shadow:inset 0 0 0 1px var(--line); }
@@ -76,9 +77,11 @@
   .hot::before, .hot::after { content:""; position:absolute; background:#ff453a; box-shadow:0 0 0 1px #fff; }
   .hot::before { left:50%; top:0; bottom:0; width:2px; margin-left:-1px; }
   .hot::after { top:50%; left:0; right:0; height:2px; margin-top:-1px; }
+  .selbox { position:absolute; display:none; pointer-events:none; border:1.5px dashed #fff; box-shadow:0 0 0 1px rgba(0,0,0,.6); border-radius:3px; }
   .empty { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:var(--mute); text-align:center; pointer-events:none; transition:opacity .6s var(--ease), transform .8s var(--ease); }
   .empty .pill { pointer-events:auto; }
   .empty b { color:var(--ink); font-size:15px; font-weight:600; }
+  .empty small { max-width:260px; }
   .plus { width:34px; height:34px; position:relative; margin-bottom:6px; }
   .plus::before, .plus::after { content:""; position:absolute; background:var(--mute); left:50%; top:50%; transform:translate(-50%,-50%); }
   .plus::before { width:1px; height:100%; } .plus::after { width:100%; height:1px; }
@@ -99,9 +102,11 @@
   .sec.open .sec-b { grid-template-rows:1fr; }
   .sec-in { overflow:hidden; min-height:0; padding:0 16px; opacity:0; transition:opacity .35s ease, padding .85s var(--inout); }
   .sec.open .sec-in { opacity:1; padding:2px 16px 18px; transition:opacity .8s ease .12s, padding .85s var(--inout); }
-  .adv { display:grid; grid-template-rows:0fr; transition:grid-template-rows .95s var(--inout); }
-  .adv.open { grid-template-rows:1fr; }
-  .adv-in { overflow:hidden; min-height:0; }
+  .adv, .cl { display:grid; grid-template-rows:0fr; transition:grid-template-rows .9s var(--inout); }
+  .adv.open, .cl.open { grid-template-rows:1fr; }
+  .adv-in, .ci { overflow:hidden; min-height:0; }
+  .cl > .ci { opacity:0; transition:opacity .35s ease; }
+  .cl.open > .ci { opacity:1; transition:opacity .8s ease .1s; }
 
   /* ---------- controls ---------- */
   .f { margin:0 0 16px; }
@@ -109,14 +114,14 @@
   .fh { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:9px; color:var(--mute); }
   .v { color:var(--ink); font-variant-numeric:tabular-nums; }
   .inl { display:flex; align-items:center; gap:6px; color:var(--mute); }
-  .seg { --i:0; position:relative; display:grid; grid-auto-flow:column; grid-auto-columns:1fr; padding:3px; border-radius:999px; background:var(--line); }
-  .seg::before { content:""; position:absolute; top:3px; bottom:3px; left:3px; width:calc((100% - 6px) / var(--n,2)); border-radius:999px; background:var(--raise); box-shadow:0 1px 3px rgba(0,0,0,.5); transform:translateX(calc(var(--i) * 100%)); transition:transform .55s var(--ease); }
+  .seg { --i:0; --n:2; position:relative; display:grid; grid-auto-flow:column; grid-auto-columns:1fr; padding:3px; border-radius:999px; background:var(--line); }
+  .seg::before { content:""; position:absolute; top:3px; bottom:3px; left:3px; width:calc((100% - 6px) / var(--n)); border-radius:999px; background:var(--raise); box-shadow:0 1px 3px rgba(0,0,0,.5); transform:translateX(calc(var(--i) * 100%)); transition:transform .55s var(--ease); }
   .seg button { position:relative; z-index:1; background:none; border:0; padding:7px 0; font-size:12.5px; color:var(--mute); cursor:pointer; transition:color .3s; }
   .seg button.on { color:var(--ink); }
   .mode .seg { width:190px; }
-  input[type=number], input.hexin { font:inherit; font-variant-numeric:tabular-nums; color:var(--ink); background:var(--raise); border:1px solid var(--line); border-radius:9px; padding:7px 9px; outline:none; transition:border-color .3s; -moz-appearance:textfield; }
+  input[type=number], input[type=text], input.hexin { font:inherit; font-variant-numeric:tabular-nums; color:var(--ink); background:var(--raise); border:1px solid var(--line); border-radius:9px; padding:7px 9px; outline:none; transition:border-color .3s; -moz-appearance:textfield; }
   input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
-  input[type=number]:hover, input[type=number]:focus, input.hexin:hover, input.hexin:focus { border-color:var(--mute); }
+  input[type=number]:hover, input[type=number]:focus, input[type=text]:hover, input[type=text]:focus { border-color:var(--mute); }
   #size { width:74px; text-align:right; }
   input.chan { width:100%; text-align:center; padding:8px 0; }
   input.hexin { width:100%; text-transform:uppercase; }
@@ -125,7 +130,7 @@
   input[type=range]::-webkit-slider-thumb:hover { transform:scale(1.3); }
   input[type=range]::-moz-range-thumb { width:15px; height:15px; border-radius:50%; background:var(--ink); border:0; cursor:pointer; }
   #bright { height:8px; margin:0; }
-  input[type=color] { -webkit-appearance:none; appearance:none; width:26px; height:26px; border-radius:50%; border:1px solid var(--mute); padding:0; background:none; cursor:pointer; overflow:hidden; }
+  input[type=color] { -webkit-appearance:none; appearance:none; width:26px; height:26px; flex:none; border-radius:50%; border:1px solid var(--mute); padding:0; background:none; cursor:pointer; overflow:hidden; }
   input[type=color]::-webkit-color-swatch-wrapper { padding:0; }
   input[type=color]::-webkit-color-swatch { border:0; border-radius:50%; }
   input[type=color]::-moz-color-swatch { border:0; border-radius:50%; }
@@ -134,6 +139,7 @@
   .chip:hover { border-color:var(--mute); color:var(--ink); }
   .chip.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
   .chip:active { transform:scale(.95); }
+  .chip.stc { max-width:110px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .link { background:none; border:0; padding:0; color:var(--mute); cursor:pointer; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px; transition:color .3s; }
   .link:hover { color:var(--ink); }
   .row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 16px; }
@@ -142,6 +148,15 @@
   .switch i { position:absolute; top:3px; left:3px; width:19px; height:19px; border-radius:50%; background:var(--ink); transition:transform .6s var(--ease), background .4s; }
   .switch.on { background:var(--ink); }
   .switch.on i { transform:translateX(17px); background:var(--bg); }
+
+  /* shape tiles */
+  .shapes { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .shp { display:flex; flex-direction:column; align-items:center; gap:6px; padding:10px 4px 8px; border:1px solid var(--line); border-radius:12px; background:none; cursor:pointer; color:var(--mute); font-size:11.5px; transition:border-color .3s, color .3s, background .3s, transform .5s var(--ease); }
+  .shp canvas { width:38px; height:38px; image-rendering:pixelated; }
+  .shp:hover { border-color:var(--mute); color:var(--ink); transform:translateY(-2px); }
+  .shp.on { border-color:var(--ink); color:var(--ink); background:var(--raise); }
+
+  /* outline color wheel */
   .pickrow { display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap; }
   .wheelwrap { position:relative; width:176px; height:176px; flex:none; border-radius:50%; box-shadow:0 0 0 1px var(--line), 0 24px 50px -20px #000; }
   #wheel { width:176px; height:176px; display:block; border-radius:50%; cursor:crosshair; touch-action:none; }
@@ -152,11 +167,48 @@
   .presets button { width:22px; height:22px; border-radius:50%; border:1px solid var(--mute); padding:0; cursor:pointer; transition:transform .4s var(--ease); }
   .presets button:hover { transform:scale(1.2); }
 
-  #toast { position:fixed; left:50%; bottom:46px; transform:translate(-50%,20px); opacity:0; background:var(--ink); color:var(--bg); padding:10px 18px; border-radius:999px; font-size:13px; transition:all .6s var(--ease); pointer-events:none; z-index:20; }
+  /* stickers */
+  .emojis { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
+  .emo { font-size:19px; line-height:1; padding:7px 0; background:none; border:1px solid var(--line); border-radius:10px; cursor:pointer; transition:transform .4s var(--ease), border-color .3s, background .3s; }
+  .emo:hover { transform:translateY(-3px) scale(1.12); border-color:var(--mute); background:var(--raise); }
+  .emo:active { transform:scale(.92); }
+  .addtext { display:flex; gap:8px; align-items:center; }
+  .addtext input[type=text] { flex:1; min-width:0; }
+
+  /* export + animation rows */
+  .gifrow { display:none; align-items:center; justify-content:space-between; margin:0 0 16px; color:var(--mute); }
+
+  /* ---------- overlays (gallery, shape editor) ---------- */
+  .ov { position:fixed; inset:0; z-index:40; display:grid; place-items:center; background:rgba(5,5,7,.62); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); opacity:0; visibility:hidden; transition:opacity .55s var(--inout), visibility 0s .55s; }
+  .ov.open { opacity:1; visibility:visible; transition:opacity .55s var(--inout), visibility 0s; }
+  .box { width:min(940px,94vw); max-height:86vh; display:flex; flex-direction:column; background:var(--panel); border:1px solid var(--line); border-radius:22px; overflow:hidden; transform:translateY(26px) scale(.97); transition:transform .8s var(--ease); }
+  .ov.open .box { transform:none; }
+  .box.narrow { width:min(460px,94vw); }
+  .boxh { display:flex; align-items:center; gap:12px; padding:18px 20px; border-bottom:1px solid var(--line); }
+  .boxh h2 { margin:0; font-size:16px; font-weight:700; letter-spacing:-.01em; }
+  .boxh .sp { flex:1; }
+  .boxb { padding:20px; overflow:auto; }
+  .galgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; }
+  .gcard { display:flex; flex-direction:column; gap:8px; padding:12px; border:1px solid var(--line); border-radius:16px; background:var(--raise); opacity:0; transform:translateY(14px); animation:rise .7s var(--ease) forwards; animation-delay:var(--d,0ms); transition:border-color .3s, transform .5s var(--ease), opacity .4s; }
+  .gcard:hover { border-color:var(--mute); transform:translateY(-3px); }
+  .gcard.gone { opacity:0 !important; transform:scale(.9) !important; }
+  @keyframes rise { to { opacity:1; transform:none; } }
+  .gthumb { display:grid; place-items:center; aspect-ratio:1; border:0; border-radius:10px; cursor:pointer; padding:10px; background-color:#6b6b72; background-image:linear-gradient(45deg,#5d5d64 25%,transparent 25%),linear-gradient(-45deg,#5d5d64 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#5d5d64 75%),linear-gradient(-45deg,transparent 75%,#5d5d64 75%); background-size:14px 14px; background-position:0 0,0 7px,7px -7px,-7px 0; }
+  .gthumb img { max-width:100%; max-height:100%; image-rendering:pixelated; transition:transform .6s var(--ease); }
+  .gthumb:hover img { transform:scale(1.12); }
+  .gname { width:100%; text-align:center; background:none; border:1px solid transparent; border-radius:8px; color:var(--ink); font:inherit; padding:4px; outline:none; }
+  .gname:hover, .gname:focus { border-color:var(--line); }
+  .gact { display:flex; justify-content:space-between; font-size:12px; }
+  .galempty { text-align:center; color:var(--mute); padding:50px 20px; }
+  #edCanvas { width:100%; max-width:384px; aspect-ratio:1; display:block; margin:0 auto 16px; border-radius:12px; border:1px solid var(--line); cursor:crosshair; touch-action:none; image-rendering:pixelated; }
+  .edtools { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; justify-content:center; }
+  .edfoot { display:flex; gap:10px; justify-content:flex-end; }
+
+  #toast { position:fixed; left:50%; bottom:46px; transform:translate(-50%,20px); opacity:0; background:var(--ink); color:var(--bg); padding:10px 18px; border-radius:999px; font-size:13px; transition:all .6s var(--ease); pointer-events:none; z-index:60; max-width:92vw; text-align:center; }
   #toast.show { opacity:1; transform:translate(-50%,0); }
-  #err { position:fixed; left:12px; right:12px; top:62px; z-index:30; background:#3a1214; border:1px solid #7a2327; color:#ffd9d9; padding:10px 14px; border-radius:12px; display:none; }
+  #err { position:fixed; left:12px; right:12px; top:62px; z-index:70; background:#3a1214; border:1px solid #7a2327; color:#ffd9d9; padding:10px 14px; border-radius:12px; display:none; }
   #err.show { display:block; }
-  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } .gcard { opacity:1; transform:none; } }
 </style>
 </head>
 <body>
@@ -169,6 +221,8 @@
     <div class="fname" id="fname">Untitled</div>
     <button class="ib" id="undo" title="Undo (Ctrl+Z)" disabled><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
     <button class="ib" id="redo" title="Redo (Ctrl+Shift+Z)" disabled><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    <button class="ib" id="saveBtn" title="Save to your gallery"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg></button>
+    <button class="pill" id="galBtn">Gallery</button>
     <button class="pill" id="open">Open image</button>
     <button class="pill" id="dl" disabled>Download .cur</button>
   </header>
@@ -176,6 +230,7 @@
   <nav class="tools" aria-label="Tools">
     <button class="tool on" data-t="move" data-k="V" title="Move image (V)"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3 9 6M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>
     <button class="tool" data-t="hotspot" data-k="H" title="Set click point (H)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/></svg></button>
+    <button class="tool" data-t="sticker" data-k="S" title="Move stickers (S)"><svg viewBox="0 0 24 24"><path d="M4 4h16v10l-6 6H4zM14 20v-6h6"/></svg></button>
     <button class="tool" data-t="eyedrop" data-k="I" title="Pick outline color from canvas (I)"><svg viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l1.2-4.8L14.5 6 18 9.5 8.8 18.8 4 20z"/></svg></button>
     <button class="tool" data-t="test" data-k="T" title="Test your cursor (T)"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z"/></svg></button>
   </nav>
@@ -185,11 +240,12 @@
       <canvas id="canvas"></canvas>
       <div class="grid" id="grid"></div>
       <div class="hot on" id="hot"></div>
+      <div class="selbox" id="selbox"></div>
     </div>
     <div class="empty" id="empty">
       <div class="plus"></div>
       <b>Drop an image here</b>
-      <span>or</span>
+      <small>PNG, JPG, WEBP or an animated GIF</small>
       <button class="pill" id="open2">Open image</button>
     </div>
   </main>
@@ -202,9 +258,8 @@
     <section class="sec open" id="s-cursor">
       <button class="sec-h" type="button"><span>Cursor</span><span class="sp"></span><span class="chev"></span></button>
       <div class="sec-b"><div class="sec-in">
-        <select id="shape" hidden><option value="arrow">arrow</option><option value="hand">hand</option></select>
-        <div class="f"><div class="fh"><span>Type</span></div>
-          <div class="seg" id="cursorSeg"><button class="on" data-v="arrow" type="button">Arrow</button><button data-v="hand" type="button">Hand</button></div>
+        <div class="f"><div class="fh"><span>Shape</span><button class="link" id="editShape" type="button" style="display:none">Edit custom</button></div>
+          <div class="shapes" id="shapes"></div>
         </div>
         <div class="f"><div class="fh"><span>Size</span><span class="inl"><input type="number" id="size" min="16" max="256" value="64">px</span></div>
           <div class="chips" id="sizechips"></div>
@@ -229,8 +284,16 @@
     <section class="sec" id="s-outline">
       <button class="sec-h" type="button"><span>Outline</span><span class="sp"></span><i class="sdot" id="swatchdot"></i><span class="chev"></span></button>
       <div class="sec-b"><div class="sec-in">
-        <input type="hidden" id="outline" value="#000000">
         <div class="row"><span>Show outline</span><button type="button" class="switch on" id="sw-out" role="switch" aria-checked="true" aria-label="Show outline"><i></i></button></div>
+        <div class="f"><div class="fh"><span>Style</span></div>
+          <div class="seg" id="olSeg" style="--n:3"><button class="on" data-v="solid" type="button">Solid</button><button data-v="double" type="button">Double</button><button data-v="gradient" type="button">Gradient</button></div>
+        </div>
+        <div id="f-outline"></div>
+        <div class="cl" id="o2cl"><div class="ci">
+          <div class="row"><span>Second color</span><input type="color" id="c2" value="#ffffff"></div>
+          <div id="angrow"><div id="f-outline2"></div></div>
+        </div></div>
+        <div class="fh" style="margin-top:6px"><span>Main color</span></div>
         <div class="pickrow">
           <div class="wheelwrap"><canvas id="wheel" width="352" height="352"></canvas><i id="wdot"></i></div>
           <div class="pickctl">
@@ -244,6 +307,34 @@
           </div>
         </div>
         <div class="presets" id="presets" style="margin-top:14px"></div>
+      </div></div>
+    </section>
+
+    <section class="sec" id="s-stickers">
+      <button class="sec-h" type="button"><span>Stickers</span><span class="sp"></span><span class="chev"></span></button>
+      <div class="sec-b"><div class="sec-in">
+        <div class="f"><div class="fh"><span>Emoji</span></div><div class="emojis" id="emojis"></div></div>
+        <div class="f"><div class="fh"><span>Text</span></div>
+          <div class="addtext"><input type="text" id="sttext" maxlength="8" placeholder="Type something"><input type="color" id="stcolor" value="#ffffff" aria-label="Text color"><button class="pill sm" id="stadd" type="button">Add</button></div>
+        </div>
+        <div class="f"><div class="fh"><span>On your cursor</span><span class="v" id="stcount">0</span></div>
+          <div class="chips" id="stlist"></div>
+          <small style="display:block;margin-top:8px">Use the Stickers tool (S) to drag them on the canvas.</small>
+        </div>
+        <div class="cl" id="selcl"><div class="ci">
+          <div id="f-st"></div>
+          <div class="f"><button type="button" class="link" id="stdel">Remove selected</button></div>
+        </div></div>
+      </div></div>
+    </section>
+
+    <section class="sec" id="s-export">
+      <button class="sec-h" type="button"><span>Export</span><span class="sp"></span><span class="chev"></span></button>
+      <div class="sec-b"><div class="sec-in">
+        <button class="pill wide" id="exp-cur" type="button" disabled>Download .cur (one cursor)</button>
+        <button class="pill wide" id="exp-ani" type="button" disabled>Download .ani (animated)</button>
+        <button class="pill wide solid" id="exp-pack" type="button" disabled>Download Windows pack (.zip)</button>
+        <small>The pack has 10 cursors (pointer, link, text, precision, busy and more) plus an Install.inf for Windows. Animated .ani needs an effect (Advanced, Animation) or a GIF.</small>
       </div></div>
     </section>
 
@@ -262,6 +353,16 @@
           <div class="row"><span>Color</span><input type="color" id="backcol" value="#ffffff"></div>
         </div></div>
       </section>
+      <section class="sec" id="s-anim">
+        <button class="sec-h" type="button"><span>Animation</span><span class="sp"></span><span class="chev"></span></button>
+        <div class="sec-b"><div class="sec-in">
+          <div class="f"><div class="fh"><span>Effect</span></div><div class="chips" id="fxlist"></div></div>
+          <div id="f-anim"></div>
+          <div class="row"><span>Play preview</span><button type="button" class="switch" id="sw-play" role="switch" aria-checked="false" aria-label="Play preview"><i></i></button></div>
+          <div class="gifrow" id="gifrow"><span id="gifn"></span><button class="link" id="gifclear" type="button">Use first frame only</button></div>
+          <small>Open a GIF with Open image and its frames become the animation.</small>
+        </div></div>
+      </section>
       <section class="sec" id="s-view">
         <button class="sec-h" type="button"><span>View</span><span class="sp"></span><span class="chev"></span></button>
         <div class="sec-b"><div class="sec-in">
@@ -277,90 +378,396 @@
 
   <footer class="status">
     <span id="info">No image yet</span>
-    <span id="toolname">Move</span>
+    <span id="toolname">Move image</span>
     <span style="display:flex;align-items:center;gap:6px">
       <button class="ib" id="vzm" title="Zoom view out" style="width:26px;height:22px"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
-      <span id="vz" style="min-width:64px;text-align:center">Fit</span>
+      <span id="vz" style="min-width:70px;text-align:center">Fit</span>
       <button class="ib" id="vzp" title="Zoom view in" style="width:26px;height:22px"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
       <button class="link" id="vzf" type="button">Fit</button>
     </span>
   </footer>
 </div>
+
+<!-- gallery -->
+<div class="ov" id="gallery" inert>
+  <div class="box">
+    <div class="boxh"><h2>Your gallery</h2><span class="v" id="galCount" style="color:var(--mute)">0 designs</span><span class="sp"></span>
+      <button class="pill sm solid" id="galSave" type="button">Save current design</button>
+      <button class="ib" id="galClose" type="button" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="boxb">
+      <div class="galgrid" id="galGrid"></div>
+      <div class="galempty" id="galEmpty">Nothing here yet. Make a cursor you like and press Save current design. Designs stay in this browser.</div>
+    </div>
+  </div>
+</div>
+
+<!-- custom shape editor -->
+<div class="ov" id="shapeEd" inert>
+  <div class="box narrow">
+    <div class="boxh"><h2>Custom shape</h2><span class="sp"></span></div>
+    <div class="boxb">
+      <canvas id="edCanvas" width="384" height="384"></canvas>
+      <div class="edtools">
+        <button class="pill sm" id="edImport" type="button">Import silhouette</button>
+        <button class="pill sm" id="edMirror" type="button">Mirror</button>
+        <button class="pill sm" id="edInvert" type="button">Invert</button>
+        <button class="pill sm" id="edClear" type="button">Clear</button>
+        <input type="file" id="edFile" accept="image/*" hidden>
+      </div>
+      <div class="edfoot"><button class="pill" id="edCancel" type="button">Cancel</button><button class="pill solid" id="edApply" type="button">Use this shape</button></div>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script>
+/* ===== core: binary formats and shape helpers (no DOM) ===== */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function concatBytes(arrs) { let t = 0; arrs.forEach(a => t += a.length); const o = new Uint8Array(t); let p = 0; arrs.forEach(a => { o.set(a, p); p += a.length; }); return o; }
+
+// store-only zip
+function makeZip(files) {
+  const enc = new TextEncoder(), parts = [], central = [];
+  let offset = 0;
+  const now = new Date();
+  const dt = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
+  const dd = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+  files.forEach(f => {
+    const name = enc.encode(f.name), crc = crc32(f.data), size = f.data.length;
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+    lh.setUint16(8, 0, true); lh.setUint16(10, dt, true); lh.setUint16(12, dd, true);
+    lh.setUint32(14, crc, true); lh.setUint32(18, size, true); lh.setUint32(22, size, true);
+    lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+    parts.push(new Uint8Array(lh.buffer), name, f.data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true);
+    ch.setUint16(10, 0, true); ch.setUint16(12, dt, true); ch.setUint16(14, dd, true);
+    ch.setUint32(16, crc, true); ch.setUint32(20, size, true); ch.setUint32(24, size, true);
+    ch.setUint16(28, name.length, true); ch.setUint32(42, offset, true);
+    central.push(new Uint8Array(ch.buffer), name);
+    offset += 30 + name.length + size;
+  });
+  let cdSize = 0; central.forEach(c => cdSize += c.length);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+  end.setUint32(12, cdSize, true); end.setUint32(16, offset, true);
+  return concatBytes([...parts, ...central, new Uint8Array(end.buffer)]);
+}
+
+// 32-bit BMP-based .cur (most compatible with Windows)
+function curFromRGBA(rgba, w, h, hx, hy) {
+  const mask = ((w + 31) >> 5) << 2, xor = w * h * 4, size = 40 + xor + mask * h;
+  const out = new Uint8Array(22 + size), dv = new DataView(out.buffer);
+  dv.setUint16(2, 2, true); dv.setUint16(4, 1, true);
+  out[6] = w >= 256 ? 0 : w; out[7] = h >= 256 ? 0 : h;
+  dv.setUint16(10, Math.max(0, Math.min(w - 1, hx)), true); dv.setUint16(12, Math.max(0, Math.min(h - 1, hy)), true);
+  dv.setUint32(14, size, true); dv.setUint32(18, 22, true);
+  let p = 22;
+  dv.setUint32(p, 40, true); dv.setInt32(p + 4, w, true); dv.setInt32(p + 8, h * 2, true);
+  dv.setUint16(p + 12, 1, true); dv.setUint16(p + 14, 32, true); dv.setUint32(p + 20, xor + mask * h, true);
+  p += 40;
+  for (let y = h - 1; y >= 0; y--) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; out[p++] = rgba[i + 2]; out[p++] = rgba[i + 1]; out[p++] = rgba[i]; out[p++] = rgba[i + 3]; }
+  for (let y = h - 1; y >= 0; y--) for (let b = 0; b < mask; b++) {
+    let v = 0;
+    for (let k = 0; k < 8; k++) { const x = b * 8 + k; if (x >= w || rgba[(y * w + x) * 4 + 3] < 128) v |= (0x80 >> k); }
+    out[p++] = v;
+  }
+  return out;
+}
+
+// animated cursor (.ani): RIFF ACON with one .cur per frame
+function aniFromCurs(curs, delaysMs, size) {
+  const n = curs.length, ascii = s => Uint8Array.from(s, c => c.charCodeAt(0));
+  const u32 = v => { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0, v, true); return b; };
+  const chunk = (id, data) => concatBytes([ascii(id), u32(data.length), data, new Uint8Array(data.length & 1)]);
+  const list = (type, payload) => chunk('LIST', concatBytes([ascii(type), payload]));
+  const jif = ms => Math.max(1, Math.round(ms * 60 / 1000));
+  const anih = new Uint8Array(36), dv = new DataView(anih.buffer);
+  dv.setUint32(0, 36, true); dv.setUint32(4, n, true); dv.setUint32(8, n, true);
+  dv.setUint32(12, size, true); dv.setUint32(16, size, true); dv.setUint32(20, 32, true); dv.setUint32(24, 1, true);
+  dv.setUint32(28, jif(delaysMs[0] || 60), true); dv.setUint32(32, 1, true);   // flags: frames are icon/cursor data
+  const rates = concatBytes(delaysMs.map(d => u32(jif(d))));
+  const frames = list('fram', concatBytes(curs.map(c => chunk('icon', c))));
+  const body = concatBytes([ascii('ACON'), chunk('anih', anih), chunk('rate', rates), frames]);
+  return concatBytes([ascii('RIFF'), u32(body.length), body]);
+}
+
+// GIF decoding (LZW + disposal), returns fully composited RGBA frames
+function lzwDecode(minCode, data, npix) {
+  const clear = 1 << minCode, eoi = clear + 1;
+  let next = eoi + 1, size = minCode + 1, mask = (1 << size) - 1;
+  const prefix = new Int32Array(4096), suffix = new Uint8Array(4096), stack = new Uint8Array(4097);
+  for (let i = 0; i < clear; i++) { prefix[i] = -1; suffix[i] = i; }
+  const out = new Uint8Array(npix);
+  let op = 0, acc = 0, nb = 0, ip = 0, old = -1, first = 0;
+  while (op < npix) {
+    while (nb < size && ip < data.length) { acc |= data[ip++] << nb; nb += 8; }
+    if (nb < size) break;
+    const code = acc & mask; acc >>>= size; nb -= size;
+    if (code === clear) { size = minCode + 1; mask = (1 << size) - 1; next = eoi + 1; old = -1; continue; }
+    if (code === eoi) break;
+    if (old === -1) { out[op++] = suffix[code]; old = code; first = code; continue; }
+    let cur = code, sp = 0;
+    if (code >= next) { stack[sp++] = first; cur = old; }
+    while (cur >= clear) { stack[sp++] = suffix[cur]; cur = prefix[cur]; }
+    first = suffix[cur]; stack[sp++] = first;
+    if (next < 4096) { prefix[next] = old; suffix[next] = first; next++; if (next === (1 << size) && size < 12) { size++; mask = (1 << size) - 1; } }
+    old = code;
+    while (sp > 0 && op < npix) out[op++] = stack[--sp];
+  }
+  return out;
+}
+function decodeGifFrames(d) {
+  let p = 0;
+  const rd = () => d[p++], rd16 = () => { const v = d[p] | (d[p + 1] << 8); p += 2; return v; };
+  if (String.fromCharCode(d[0], d[1], d[2]) !== 'GIF') throw new Error('Not a GIF');
+  p = 6;
+  const W = rd16(), H = rd16(), fl = rd(); p += 2;
+  let gct = null;
+  if (fl & 0x80) { const n = 3 << ((fl & 7) + 1); gct = d.subarray(p, p + n); p += n; }
+  const comp = new Uint8ClampedArray(W * H * 4), frames = [];
+  let gce = { disp: 0, trans: -1, delay: 100 }, prevDisp = 0, prevRect = null, saved = null;
+  while (p < d.length) {
+    const b = rd();
+    if (b === 0x3B) break;
+    if (b === 0x21) {
+      const label = rd();
+      if (label === 0xF9) { rd(); const f = rd(), dl = rd16(), ti = rd(); rd(); gce = { disp: (f >> 2) & 7, trans: (f & 1) ? ti : -1, delay: dl * 10 }; }
+      else { let n = rd(); while (n) { p += n; n = rd(); } }
+    } else if (b === 0x2C) {
+      const x0 = rd16(), y0 = rd16(), w = rd16(), h = rd16(), lf = rd();
+      let ct = gct;
+      if (lf & 0x80) { const n = 3 << ((lf & 7) + 1); ct = d.subarray(p, p + n); p += n; }
+      const minCode = rd(), chunks = [];
+      let n = rd();
+      while (n) { chunks.push(d.subarray(p, p + n)); p += n; n = rd(); }
+      const idx = lzwDecode(minCode, concatBytes(chunks), w * h);
+      if (prevDisp === 2 && prevRect) {
+        for (let yy = 0; yy < prevRect.h; yy++) for (let xx = 0; xx < prevRect.w; xx++) { const o = ((prevRect.y + yy) * W + prevRect.x + xx) * 4; comp[o] = comp[o + 1] = comp[o + 2] = comp[o + 3] = 0; }
+      } else if (prevDisp === 3 && saved) comp.set(saved);
+      if (gce.disp === 3) saved = comp.slice();
+      const rowOf = new Array(h);
+      if (lf & 0x40) { let i = 0; [[0, 8], [4, 8], [2, 4], [1, 2]].forEach(([s0, st]) => { for (let y = s0; y < h; y += st) rowOf[i++] = y; }); }
+      else for (let y = 0; y < h; y++) rowOf[y] = y;
+      for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) {
+        const ci = idx[yy * w + xx];
+        if (ci === gce.trans || !ct) continue;
+        const X = x0 + xx, Y = y0 + rowOf[yy];
+        if (X >= W || Y >= H) continue;
+        const o = (Y * W + X) * 4;
+        comp[o] = ct[ci * 3]; comp[o + 1] = ct[ci * 3 + 1]; comp[o + 2] = ct[ci * 3 + 2]; comp[o + 3] = 255;
+      }
+      frames.push({ rgba: comp.slice(), delay: Math.max(20, gce.delay || 100) });
+      prevDisp = gce.disp; prevRect = { x: x0, y: y0, w, h };
+      gce = { disp: 0, trans: -1, delay: 100 };
+    }
+  }
+  if (!frames.length) throw new Error('No frames in GIF');
+  // keep it light: at most 60 frames
+  if (frames.length > 60) {
+    const step = Math.ceil(frames.length / 60), slim = [];
+    for (let i = 0; i < frames.length; i += step) { let dl = 0; for (let j = i; j < Math.min(i + step, frames.length); j++) dl += frames[j].delay; slim.push({ rgba: frames[i].rgba, delay: dl }); }
+    return { w: W, h: H, frames: slim };
+  }
+  return { w: W, h: H, frames };
+}
+
+// pixel masks: '#' outline, 'o' fill, '.' empty
+function rowsFromBody(body) {
+  const h = body.length, w = body[0].length;
+  const g = (x, y) => (x >= 0 && y >= 0 && x < w && y < h && body[y][x]) ? 1 : 0;
+  return body.map((r, y) => r.map((v, x) => !v ? '.' : (g(x - 1, y) && g(x + 1, y) && g(x, y - 1) && g(x, y + 1)) ? 'o' : '#').join(''));
+}
+function trimBody(body) {
+  let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+  body.forEach((r, y) => r.forEach((v, x) => { if (v) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } }));
+  if (x1 < 0) return null;
+  return body.slice(y0, y1 + 1).map(r => r.slice(x0, x1 + 1));
+}
+function genShapes() {
+  const mk = (w, h, f) => { const b = []; for (let y = 0; y < h; y++) { const r = []; for (let x = 0; x < w; x++) r.push(f(x, y) ? 1 : 0); b.push(r); } return rowsFromBody(b); };
+  return {
+    cross: { rows: mk(23, 23, (x, y) => Math.abs(x - 11) <= 2 || Math.abs(y - 11) <= 2), hot: [11.5, 11.5] },
+    ibeam: { rows: mk(17, 29, (x, y) => Math.abs(x - 8) <= 2 || ((y <= 3 || y >= 25) && Math.abs(x - 8) <= 7)), hot: [8.5, 14.5] },
+    dot: { rows: mk(19, 19, (x, y) => Math.hypot(x - 9, y - 9) <= 9.3), hot: [9.5, 9.5] }
+  };
+}
+// turn any image (alpha or dark-on-light) into a body grid at roughly N cells on the long side
+function bodyFromRGBA(rgba, w, h, N) {
+  const cw = Math.max(1, Math.round(N * w / Math.max(w, h))), ch = Math.max(1, Math.round(N * h / Math.max(w, h)));
+  let hasAlpha = false;
+  for (let i = 3; i < rgba.length; i += 4) if (rgba[i] < 250) { hasAlpha = true; break; }
+  const body = [];
+  for (let cy = 0; cy < ch; cy++) {
+    const r = [];
+    for (let cx = 0; cx < cw; cx++) {
+      const x0 = Math.floor(cx * w / cw), x1 = Math.max(x0 + 1, Math.floor((cx + 1) * w / cw));
+      const y0 = Math.floor(cy * h / ch), y1 = Math.max(y0 + 1, Math.floor((cy + 1) * h / ch));
+      let sum = 0, cnt = 0;
+      for (let y = y0; y < y1 && y < h; y++) for (let x = x0; x < x1 && x < w; x++) {
+        const i = (y * w + x) * 4;
+        sum += hasAlpha ? rgba[i + 3] / 255 : 1 - (0.299 * rgba[i] + 0.587 * rgba[i + 1] + 0.114 * rgba[i + 2]) / 255;
+        cnt++;
+      }
+      r.push(cnt && sum / cnt > 0.5 ? 1 : 0);
+    }
+    body.push(r);
+  }
+  return body;
+}
+// distance of every body cell from the outside (1 = touching the outside)
+function bodyDist(rows) {
+  const h = rows.length, w = rows[0].length;
+  const isB = (x, y) => x >= 0 && y >= 0 && x < w && y < h && rows[y][x] !== '.';
+  const D = Array.from({ length: h }, () => new Array(w).fill(0)), q = [];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (!isB(x, y)) continue;
+    if (!isB(x - 1, y) || !isB(x + 1, y) || !isB(x, y - 1) || !isB(x, y + 1)) { D[y][x] = 1; q.push([x, y]); }
+  }
+  for (let i = 0; i < q.length; i++) {
+    const [x, y] = q[i];
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx, dy]) => { const nx = x + dx, ny = y + dy; if (isB(nx, ny) && !D[ny][nx]) { D[ny][nx] = D[y][x] + 1; q.push([nx, ny]); } });
+  }
+  return D;
+}
+
+/* ===== Cursorfy editor ===== */
 window.addEventListener('error', e => { const b = document.getElementById('err'); if (b) { b.textContent = 'Something went wrong: ' + (e.message || 'unknown error'); b.classList.add('show'); } });
 
 const $ = id => document.getElementById(id);
 const qa = sel => document.querySelectorAll(sel);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const SANS = '"Inter","Segoe UI",system-ui,sans-serif';
 const canvas = $('canvas'), ctx = canvas.getContext('2d');
-const work = $('work'), wrap = $('wrap'), gridEl = $('grid'), hotEl = $('hot');
-let img = null;
+const work = $('work'), wrap = $('wrap'), gridEl = $('grid'), hotEl = $('hot'), selEl = $('selbox');
 
 // ---------- state ----------
 const DEF = { zoom:100, rot:0, pixel:0, bri:100, con:100, sat:100, opa:100, offX:0, offY:0, fx:1, fy:1 };
-const tar = { ...DEF }, cur = { ...DEF };   // target values and the eased values actually drawn
-let backdropOn = false, outlineOn = true, gridOn = true, hotOn = true;
-let tool = 'move', viewZoom = 0, curScale = 1, hotOv = null, utTimer;
+const tar = { ...DEF }, cur = { ...DEF };      // target values and the eased values actually drawn
+const look = {
+  shape:'arrow', size:64, outlineOn:true,
+  ol:{ style:'solid', t:1, c1:'#000000', c2:'#ffffff', angle:90 },
+  backdropOn:false, backCol:'#ffffff', stickers:[], hotOv:null
+};
+const anim = { effect:'none', frames:16, delay:60, playing:false, gif:null };
+let img = null, phase = 0, gifIdx = 0, selSt = -1;
+let gridOn = true, hotOn = true, tool = 'move', viewZoom = 0, curScale = 1, utTimer;
 
-function getSize() { let v = Math.round(+$('size').value) || 64; return Math.min(256, Math.max(16, v)); }
-
-// ---------- cursor shapes traced from the reference image: # = outline, o = filled with your image ----------
+// ---------- shapes: '#' outline, 'o' fill, '.' empty ----------
 const MASKS = {"arrow": ["#...........", "##..........", "#o#.........", "#oo#........", "#ooo#.......", "#oooo#......", "#ooooo#.....", "#oooooo#....", "#ooooooo#...", "#oooooooo#..", "#ooooooooo#.", "#oooooooooo#", "#oooooo#####", "#ooo#oo#....", "#oo#.#oo#...", "#o#..#oo#...", "##....#oo#..", "......#oo#..", ".......##..."], "hand": [".....##..........", "....#oo#.........", "....#oo#.........", "....#oo#.........", "....#oo#.........", "....#oo###.......", "....#oo#oo###....", "....#oo#oo#oo##..", "....#oo#oo#oo#o#.", "###.#oo#oo#oo#oo#", "#oo##oooooooo#oo#", "#ooo#ooooooooooo#", ".#oooooooooooooo#", "..#ooooooooooooo#", "..#ooooooooooooo#", "...#oooooooooooo#", "...#ooooooooooo#.", "....#oooooooooo#.", "....#oooooooooo#.", ".....#oooooooo#..", ".....#oooooooo#..", ".....##########.."]};
-const HOT = { arrow: [0, 0], hand: [6, 0] };
+MASKS.custom = null;
+const HOT = { arrow:[0, 0], hand:[6, 0], custom:[0, 0] };
+const GEN = genShapes();
+Object.keys(GEN).forEach(k => { MASKS[k] = GEN[k].rows; HOT[k] = GEN[k].hot; });
+const SHAPES = ['arrow', 'hand', 'cross', 'ibeam', 'dot', 'custom'];
+const SHAPE_LABEL = { arrow:'Arrow', hand:'Hand', cross:'Cross', ibeam:'Text', dot:'Dot', custom:'Custom' };
 
 function geom(shape, s) {
-  const m = MASKS[shape], h = m.length, w = m[0].length;
+  const m = MASKS[shape] || MASKS.arrow, h = m.length, w = m[0].length;
   return { m, w, h, k: s / Math.max(w, h) };
 }
-function hotspot(shape, s) {
-  const cl = v => Math.max(0, Math.min(s - 1, Math.round(v)));
-  if (hotOv) return [cl(hotOv[0] * s), cl(hotOv[1] * s)];
-  const { k } = geom(shape, s);
-  return [cl(HOT[shape][0] * k), cl(HOT[shape][1] * k)];
+function hotspotFor(shape, s, ov) {
+  const cl = v => clamp(Math.round(v), 0, s - 1);
+  if (ov) return [cl(ov[0] * s), cl(ov[1] * s)];
+  const { k } = geom(shape, s), h = HOT[shape] || [0, 0];
+  return [cl(h[0] * k), cl(h[1] * k)];
 }
-function maskCanvas(m, k, s, pred, color) {
+function paintCells(m, k, s, fn) {
   const c = document.createElement('canvas');
   c.width = c.height = s;
   const x = c.getContext('2d');
-  x.fillStyle = color;
   for (let j = 0; j < m.length; j++) for (let i = 0; i < m[j].length; i++) {
-    if (!pred(m[j][i])) continue;
-    const x0 = Math.round(i * k), x1 = Math.round((i + 1) * k);
-    const y0 = Math.round(j * k), y1 = Math.round((j + 1) * k);
+    const col = fn(i, j, m[j][i]);
+    if (!col) continue;
+    x.fillStyle = col;
+    const x0 = Math.round(i * k), x1 = Math.round((i + 1) * k), y0 = Math.round(j * k), y1 = Math.round((j + 1) * k);
     x.fillRect(x0, y0, x1 - x0, y1 - y0);
   }
   return c;
 }
+const hexRGB = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+const mix = (a, b, u) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * u)).join(',') + ')';
+const lum = hex => { const [r, g, b] = hexRGB(hex); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
+const DCACHE = new WeakMap();
+function distOf(m) { if (!DCACHE.has(m)) DCACHE.set(m, bodyDist(m)); return DCACHE.get(m); }
 
-// ---------- drawing ----------
-function draw() {
-  const s = getSize(), shape = $('shape').value;
-  canvas.width = canvas.height = s;
-  ctx.clearRect(0, 0, s, s);
-  layoutCanvas();
-  if (!img) return;
+// outline colors per cell: solid, double (two rings) or gradient
+function outlineFn(m, L) {
+  const D = distOf(m), t = L.ol.t, st = L.ol.style, h = m.length, w = m[0].length;
+  const c1 = hexRGB(L.ol.c1), c2 = hexRGB(L.ol.c2), a = L.ol.angle * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+  const ext = 0.5 * (Math.abs(w * ca) + Math.abs(h * sa)) || 1;
+  return (i, j, ch) => {
+    if (ch === '.') return null;
+    const d = D[j][i];
+    if (ch === '#' || d <= t) {
+      if (st === 'gradient') { const u = clamp((((i + .5 - w / 2) * ca + (j + .5 - h / 2) * sa) / ext + 1) / 2, 0, 1); return mix(c1, c2, u); }
+      return L.ol.c1;
+    }
+    if (st === 'double' && d <= 2 * t) return L.ol.c2;
+    return null;
+  };
+}
 
-  const { m, w, h, k } = geom(shape, s);
-  const bw = w * k, bh = h * k;
-  const body = ch => ch === 'o' || ch === '#';
-  const bodyMask = maskCanvas(m, k, s, body, '#000');
+// ---------- stickers ----------
+const scratch = document.createElement('canvas').getContext('2d');
+function stickerFont(st, px) { return st.kind === 'emoji' ? px + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif' : '800 ' + px + 'px ' + SANS; }
+function stickerBox(st, s) {
+  const px = Math.max(6, st.size * s);
+  scratch.font = stickerFont(st, px);
+  return { w: Math.max(px * 0.9, scratch.measureText(st.text).width), h: px * 1.15 };
+}
+function drawSticker(o, st, s) {
+  const px = Math.max(6, st.size * s);
+  o.save();
+  o.translate(st.x * s, st.y * s); o.rotate(st.rot * Math.PI / 180);
+  o.textAlign = 'center'; o.textBaseline = 'middle'; o.font = stickerFont(st, px);
+  if (st.kind === 'text') {
+    o.lineJoin = 'round'; o.lineWidth = Math.max(1, px * 0.18);
+    o.strokeStyle = lum(st.color) > 0.5 ? '#000' : '#fff';
+    o.strokeText(st.text, 0, 0);
+    o.fillStyle = st.color; o.fillText(st.text, 0, 0);
+  } else o.fillText(st.text, 0, px * 0.05);
+  o.restore();
+}
+
+// ---------- animation effects (applied to image parameters) ----------
+const EFFECTS = {
+  none:   () => {},
+  spin:   (p, t) => { p.rot += 360 * t; },
+  pulse:  (p, t) => { p.zoom *= 1 + 0.18 * Math.sin(2 * Math.PI * t); },
+  bounce: (p, t) => { p.offY -= 0.07 * Math.abs(Math.sin(Math.PI * t)); },
+  wiggle: (p, t) => { p.rot += 14 * Math.sin(2 * Math.PI * t); },
+  blink:  (p, t) => { p.opa *= 0.3 + 0.7 * (0.5 + 0.5 * Math.cos(2 * Math.PI * t)); },
+  hue:    (p, t) => { p.hue = 360 * t; }
+};
+const EFFECT_LABEL = { none:'None', spin:'Spin', pulse:'Pulse', bounce:'Bounce', wiggle:'Wiggle', blink:'Blink', hue:'Color cycle' };
+
+// ---------- rendering one cursor ----------
+function renderCursor(L, q, src) {
+  const s = L.size, { m, w, h, k } = geom(L.shape, s), bw = w * k, bh = h * k;
+  const out = document.createElement('canvas');
+  out.width = out.height = s;
+  const o = out.getContext('2d');
+  const bodyMask = paintCells(m, k, s, (i, j, ch) => ch !== '.' ? '#000' : null);
+  if (L.backdropOn) o.drawImage(paintCells(m, k, s, (i, j, ch) => ch !== '.' ? L.backCol : null), 0, 0);
 
   const A = document.createElement('canvas');
   A.width = A.height = s;
   const ax = A.getContext('2d');
-  const sc = Math.max(bw / img.width, bh / img.height) * cur.zoom / 100;
+  const sc = Math.max(bw / src.width, bh / src.height) * q.zoom / 100;
   ax.save();
-  ax.filter = 'brightness(' + cur.bri + '%) contrast(' + cur.con + '%) saturate(' + cur.sat + '%)';
-  ax.translate(bw / 2 + cur.offX * s, bh / 2 + cur.offY * s);
-  ax.rotate(cur.rot * Math.PI / 180);
-  ax.scale(cur.fx, cur.fy);
-  ax.drawImage(img, -img.width * sc / 2, -img.height * sc / 2, img.width * sc, img.height * sc);
+  ax.filter = 'brightness(' + q.bri + '%) contrast(' + q.con + '%) saturate(' + q.sat + '%)' + (q.hue ? ' hue-rotate(' + q.hue + 'deg)' : '');
+  ax.translate(bw / 2 + q.offX * s, bh / 2 + q.offY * s);
+  ax.rotate(q.rot * Math.PI / 180);
+  ax.scale(q.fx, q.fy);
+  ax.drawImage(src, -src.width * sc / 2, -src.height * sc / 2, src.width * sc, src.height * sc);
   ax.restore();
-
-  if (cur.pixel > 0.5) {
-    const n = Math.max(6, Math.round(64 - cur.pixel * 0.58));
-    const B = document.createElement('canvas');
+  if (q.pixel > 0.5) {
+    const n = Math.max(6, Math.round(64 - q.pixel * 0.58)), B = document.createElement('canvas');
     B.width = B.height = n;
     B.getContext('2d').drawImage(A, 0, 0, n, n);
     ax.clearRect(0, 0, s, s);
@@ -369,105 +776,66 @@ function draw() {
   }
   ax.globalCompositeOperation = 'destination-in';
   ax.drawImage(bodyMask, 0, 0);
+  o.globalAlpha = clamp(q.opa / 100, 0, 1);
+  o.drawImage(A, 0, 0);
+  o.globalAlpha = 1;
+  if (L.outlineOn) o.drawImage(paintCells(m, k, s, outlineFn(m, L)), 0, 0);
+  L.stickers.forEach(st => drawSticker(o, st, s));
+  return out;
+}
+const baseSource = () => anim.gif ? anim.gif.frames[0].canvas : img;
+function liveSource() { return anim.gif ? anim.gif.frames[gifIdx].canvas : img; }
+function liveParams() { const q = { ...cur }; EFFECTS[anim.effect](q, phase); return q; }
 
-  if (backdropOn) ctx.drawImage(maskCanvas(m, k, s, body, $('backcol').value), 0, 0);
-  ctx.globalAlpha = Math.max(0, Math.min(1, cur.opa / 100));
-  ctx.drawImage(A, 0, 0);
-  ctx.globalAlpha = 1;
-  if (outlineOn) ctx.drawImage(maskCanvas(m, k, s, ch => ch === '#', $('outline').value), 0, 0);
-
+function draw() {
+  const s = look.size;
+  canvas.width = canvas.height = s;
+  ctx.clearRect(0, 0, s, s);
+  layoutCanvas();
+  const src = liveSource();
+  if (!src) return;
+  ctx.drawImage(renderCursor(look, liveParams(), src), 0, 0);
   $('dl').disabled = false;
   clearTimeout(utTimer);
   utTimer = setTimeout(updateTest, 60);
 }
 
-// size the canvas on screen (the cursor stays pixel-perfect, just magnified) and place overlays
+// ---------- on-screen layout of the magnified canvas ----------
 function layoutCanvas() {
-  const s = canvas.width, shape = $('shape').value;
-  const r = work.getBoundingClientRect();
+  const s = canvas.width, r = work.getBoundingClientRect();
   const avail = Math.max(60, Math.min(r.width, r.height) - 96);
-  let sc = viewZoom || (avail >= s ? Math.max(1, Math.floor(avail / s)) : avail / s);
+  const sc = viewZoom || (avail >= s ? Math.max(1, Math.floor(avail / s)) : avail / s);
   curScale = sc;
   canvas.style.width = canvas.style.height = (s * sc) + 'px';
   wrap.style.setProperty('--cell', sc + 'px');
   gridEl.classList.toggle('on', gridOn && sc >= 6);
-  const [hx, hy] = hotspot(shape, s);
+  const [hx, hy] = hotspotFor(look.shape, s, look.hotOv);
   hotEl.style.left = ((hx + .5) * sc) + 'px';
   hotEl.style.top = ((hy + .5) * sc) + 'px';
   hotEl.classList.toggle('on', hotOn && !!img);
   $('hotread').textContent = hx + ', ' + hy;
-  $('info').textContent = img ? (s + ' x ' + s + ' px, click point ' + hx + ', ' + hy) : 'No image yet';
+  $('info').textContent = img ? (s + ' x ' + s + ' px, click point ' + hx + ', ' + hy + (anim.gif ? ', GIF ' + anim.gif.frames.length + ' frames' : '')) : 'No image yet';
   $('vz').textContent = viewZoom ? viewZoom + 'x' : 'Fit ' + (Math.round(sc * 10) / 10) + 'x';
+  const st = look.stickers[selSt];
+  if (st && img) {
+    const b = stickerBox(st, s);
+    selEl.style.display = 'block';
+    selEl.style.left = (st.x * s * sc) + 'px'; selEl.style.top = (st.y * s * sc) + 'px';
+    selEl.style.width = (b.w * sc + 8) + 'px'; selEl.style.height = (b.h * sc + 8) + 'px';
+    selEl.style.transform = 'translate(-50%,-50%) rotate(' + st.rot + 'deg)';
+  } else selEl.style.display = 'none';
 }
 new ResizeObserver(() => layoutCanvas()).observe(work);
 
 // real cursor test (CSS cursors max out at 128px)
 function updateTest() {
   if (tool !== 'test' || !img) return;
-  const shape = $('shape').value, s = canvas.width;
+  const s = canvas.width;
   let src = canvas, k = 1;
   if (s > 128) { k = 128 / s; src = document.createElement('canvas'); src.width = src.height = 128; src.getContext('2d').drawImage(canvas, 0, 0, 128, 128); }
-  const [hx, hy] = hotspot(shape, s);
+  const [hx, hy] = hotspotFor(look.shape, s, look.hotOv);
   const css = 'url(' + src.toDataURL('image/png') + ') ' + Math.round(hx * k) + ' ' + Math.round(hy * k) + ', auto';
   work.style.cursor = css; canvas.style.cursor = css;
-}
-
-// ---------- loading an image ----------
-function load(f) {
-  if (!f || !f.type.startsWith('image/')) { toast('That file is not an image'); return; }
-  const fr = new FileReader();
-  fr.onload = () => {
-    const i = new Image();
-    i.onload = () => {
-      img = i;
-      Object.assign(tar, DEF); Object.assign(cur, DEF); hotOv = null;
-      $('fname').textContent = f.name;
-      document.body.classList.add('has-img');
-      syncUI(); draw();
-      canvas.classList.remove('pop'); void canvas.offsetWidth; canvas.classList.add('pop');
-      commit();
-    };
-    i.onerror = () => toast('Could not read that image (try PNG or JPG)');
-    i.src = fr.result;
-  };
-  fr.onerror = () => toast('Could not read that file');
-  fr.readAsDataURL(f);
-}
-
-// ---------- exporting the .cur ----------
-async function makeCur() {
-  const s = canvas.width, shape = $('shape').value;
-  const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
-  const png = new Uint8Array(await blob.arrayBuffer());
-  const [hx, hy] = hotspot(shape, s);
-  const buf = new ArrayBuffer(22 + png.length);
-  const dv = new DataView(buf);
-  dv.setUint16(0, 0, true);
-  dv.setUint16(2, 2, true);      // type 2 = cursor
-  dv.setUint16(4, 1, true);
-  dv.setUint8(6, s >= 256 ? 0 : s);
-  dv.setUint8(7, s >= 256 ? 0 : s);
-  dv.setUint8(8, 0);
-  dv.setUint8(9, 0);
-  dv.setUint16(10, hx, true);    // hotspot x
-  dv.setUint16(12, hy, true);    // hotspot y
-  dv.setUint32(14, png.length, true);
-  dv.setUint32(18, 22, true);
-  new Uint8Array(buf, 22).set(png);
-  let bin = '';
-  const bytes = new Uint8Array(buf);
-  for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
-  const a = document.createElement('a');
-  a.href = 'data:application/octet-stream;base64,' + btoa(bin);
-  a.download = 'my-cursor.cur';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  toast('Saved my-cursor.cur');
-  const btn = $('dl');
-  btn.textContent = 'Saved';
-  btn.classList.add('done');
-  setTimeout(() => { btn.textContent = 'Download .cur'; btn.classList.remove('done'); }, 1700);
 }
 
 // ---------- toast ----------
@@ -477,65 +845,276 @@ function toast(msg) {
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
 }
 
-// ---------- sliders, switches, chips ----------
-const SLIDERS = {
-  zoom:['Zoom',10,500,'%','f-image'], rot:['Rotate',-180,180,'\u00b0','f-image'],
-  bri:['Brightness',0,200,'%','f-adjust'], con:['Contrast',0,200,'%','f-adjust'], sat:['Saturation',0,200,'%','f-adjust'],
-  opa:['Opacity',10,100,'%','f-adjust'], pixel:['Pixelate',0,100,'','f-adjust']
-};
-function fmtVal(key, v) { return (key === 'pixel' && +v === 0) ? 'Off' : Math.round(v) + SLIDERS[key][3]; }
+// ---------- opening images (including animated GIFs) ----------
+function afterSource(name) {
+  Object.assign(tar, DEF); Object.assign(cur, DEF);
+  look.hotOv = null; selSt = -1; phase = 0; gifIdx = 0;
+  anim.playing = !!anim.gif;
+  $('fname').textContent = name || 'Untitled';
+  document.body.classList.add('has-img');
+  syncUI(); draw();
+  canvas.classList.remove('pop'); void canvas.offsetWidth; canvas.classList.add('pop');
+  commit();
+}
+function setGifSource(u8, name) {
+  const g = decodeGifFrames(u8);
+  const frames = g.frames.map(f => {
+    const c = document.createElement('canvas');
+    c.width = g.w; c.height = g.h;
+    c.getContext('2d').putImageData(new ImageData(f.rgba, g.w, g.h), 0, 0);
+    return { canvas: c, delay: f.delay };
+  });
+  img = frames[0].canvas;
+  anim.gif = frames.length > 1 ? { frames, bytes: u8 } : null;
+  afterSource(name);
+  if (anim.gif) toast('GIF loaded: ' + frames.length + ' frames');
+}
+function setStaticSource(dataUrl, name) {
+  return new Promise(res => {
+    const i = new Image();
+    i.onload = () => { img = i; anim.gif = null; afterSource(name); res(true); };
+    i.onerror = () => { toast('Could not read that image (try PNG or JPG)'); res(false); };
+    i.src = dataUrl;
+  });
+}
+function load(f) {
+  if (!f) return;
+  const isGif = f.type === 'image/gif' || /\.gif$/i.test(f.name);
+  if (!isGif && !f.type.startsWith('image/')) { toast('That file is not an image'); return; }
+  const asStatic = () => { const fr = new FileReader(); fr.onload = () => setStaticSource(fr.result, f.name); fr.onerror = () => toast('Could not read that file'); fr.readAsDataURL(f); };
+  if (isGif) {
+    const fr = new FileReader();
+    fr.onload = () => { try { setGifSource(new Uint8Array(fr.result), f.name); } catch (e) { asStatic(); } };
+    fr.onerror = () => toast('Could not read that file');
+    fr.readAsArrayBuffer(f);
+  } else asStatic();
+}
+
+// ---------- exporting ----------
+function saveBytes(name, bytes, mime) {
+  let url, revoke = false;
+  try { url = URL.createObjectURL(new Blob([bytes], { type: mime || 'application/octet-stream' })); revoke = true; }
+  catch (e) {
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+    url = 'data:' + (mime || 'application/octet-stream') + ';base64,' + btoa(bin);
+  }
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  if (revoke) setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+const rgbaOf = c => c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+function curBytesFor(L, q, src) {
+  const c = renderCursor(L, q, src), [hx, hy] = hotspotFor(L.shape, L.size, L.hotOv);
+  return curFromRGBA(rgbaOf(c), c.width, c.height, hx, hy);
+}
+function flashBtn(id, text) {
+  const b = $(id), old = b.dataset.label || b.textContent;
+  b.dataset.label = old; b.textContent = text; b.classList.add('done');
+  setTimeout(() => { b.textContent = old; b.classList.remove('done'); }, 1700);
+}
+function exportCur() {
+  if (!img) return;
+  saveBytes('my-cursor.cur', curBytesFor(look, { ...tar }, baseSource()), 'application/octet-stream');
+  toast('Saved my-cursor.cur');
+  flashBtn('dl', 'Saved');
+}
+function aniPlan() {
+  if (anim.gif && anim.effect === 'none') return anim.gif.frames.map(f => ({ src: f.canvas, q: { ...tar }, delay: f.delay }));
+  if (anim.effect !== 'none' && img) {
+    const out = [], N = anim.frames;
+    for (let i = 0; i < N; i++) {
+      const q = { ...tar }; EFFECTS[anim.effect](q, i / N);
+      out.push({ src: anim.gif ? anim.gif.frames[Math.floor(i / N * anim.gif.frames.length)].canvas : img, q, delay: anim.delay });
+    }
+    return out;
+  }
+  return null;
+}
+async function exportAni() {
+  const plan = aniPlan();
+  if (!plan) { toast('Pick an effect or open a GIF first'); return; }
+  toast('Building animated cursor...');
+  await new Promise(r => setTimeout(r, 30));
+  const curs = plan.map(f => curBytesFor(look, f.q, f.src));
+  saveBytes('my-cursor.ani', aniFromCurs(curs, plan.map(f => f.delay), look.size), 'application/octet-stream');
+  toast('Saved my-cursor.ani');
+}
+
+const INF_ROLES = [
+  ['pointer','Pointer.cur'], ['help','Help.cur'], ['work','Working.ani'], ['busy','Busy.ani'], ['cross','Precision.cur'],
+  ['text','Text.cur'], ['unavail','Unavailable.cur'], ['resize','Resize.cur'], ['move','Move.cur'], ['link','Link.cur']
+];
+function infText() {
+  const D = '%10%\\%CUR_DIR%\\';
+  const p = k => D + '%' + k + '%';
+  const reg = (name, k) => 'HKCU,"Control Panel\\Cursors","' + name + '",0x00020000,"' + p(k) + '"';
+  const lines = [
+    '[Version]', 'signature="$CHICAGO$"', '',
+    '[DefaultInstall]', 'CopyFiles = Scheme.Cur', 'AddReg = Scheme.Reg, Wreg', '',
+    '[DestinationDirs]', 'Scheme.Cur = 10,"%CUR_DIR%"', '',
+    '[Scheme.Reg]',
+    'HKCU,"Control Panel\\Cursors\\Schemes","%SCHEME_NAME%",,"' + ['pointer','help','work','busy','cross','text','pointer','unavail','resize','resize','resize','resize','move','pointer','link'].map(p).join(',') + '"', '',
+    '[Wreg]',
+    'HKCU,"Control Panel\\Cursors",,0x00020000,"%SCHEME_NAME%"',
+    reg('Arrow','pointer'), reg('Help','help'), reg('AppStarting','work'), reg('Wait','busy'), reg('Crosshair','cross'), reg('IBeam','text'),
+    reg('NWPen','pointer'), reg('No','unavail'), reg('SizeNS','resize'), reg('SizeWE','resize'), reg('SizeNWSE','resize'), reg('SizeNESW','resize'),
+    reg('SizeAll','move'), reg('UpArrow','pointer'), reg('Hand','link'), '',
+    '[Scheme.Cur]'
+  ].concat(INF_ROLES.map(r => '"' + r[1] + '"'), ['', '[Strings]', 'CUR_DIR = "Cursors\\Cursorfy"', 'SCHEME_NAME = "Cursorfy Pack"'], INF_ROLES.map(r => r[0] + ' = "' + r[1] + '"'));
+  return lines.join('\r\n') + '\r\n';
+}
+async function exportPack() {
+  if (!img) return;
+  toast('Building your cursor pack...');
+  const base = look.shape === 'custom' ? 'custom' : 'arrow', src = baseSource(), enc = new TextEncoder();
+  const badge = (text, x, y, size, color) => ({ kind:'text', text, x, y, size, rot:0, color });
+  const spec = {
+    'Pointer.cur':     ['cur', base, []],
+    'Help.cur':        ['cur', base, [badge('?', .76, .74, .5, '#ffffff')]],
+    'Working.ani':     ['ani', base, []],
+    'Busy.ani':        ['ani', 'dot', []],
+    'Precision.cur':   ['cur', 'cross', []],
+    'Text.cur':        ['cur', 'ibeam', []],
+    'Unavailable.cur': ['cur', 'dot', [badge('\u00d7', .5, .5, .95, '#ff453a')]],
+    'Resize.cur':      ['cur', 'dot', []],
+    'Move.cur':        ['cur', 'cross', []],
+    'Link.cur':        ['cur', 'hand', []]
+  };
+  const files = [];
+  for (const name of Object.keys(spec)) {
+    const [kind, shape, extra] = spec[name];
+    const L = { ...look, shape, stickers: [...look.stickers, ...extra], hotOv: null };
+    if (kind === 'cur') files.push({ name, data: curBytesFor(L, { ...tar }, src) });
+    else {
+      const N = 16, curs = [];
+      for (let i = 0; i < N; i++) { const q = { ...tar }; EFFECTS.spin(q, i / N); curs.push(curBytesFor(L, q, src)); }
+      files.push({ name, data: aniFromCurs(curs, new Array(N).fill(60), look.size) });
+    }
+    await new Promise(r => setTimeout(r, 0));
+  }
+  files.push({ name:'Install.inf', data: enc.encode(infText()) });
+  files.push({ name:'README.txt', data: enc.encode([
+    'Cursorfy cursor pack', '',
+    'Windows: right click Install.inf and choose Install, then open Settings > Bluetooth & devices > Mouse > Additional mouse settings > Pointers',
+    'and pick the scheme called "Cursorfy Pack" from the Scheme list.', '',
+    'You can also pick any single file yourself with the Browse button on that same Pointers tab.', '',
+    'Made with Cursorfy.'
+  ].join('\r\n')) });
+  saveBytes('cursorfy-pack.zip', makeZip(files), 'application/zip');
+  toast('Saved cursorfy-pack.zip');
+}
+
+// ---------- history (undo / redo) ----------
+const hist = [], redoSt = [];
+let commitTimer;
+function stateObj() {
+  return { t:{ ...tar }, look: JSON.parse(JSON.stringify(look)), anim:{ effect:anim.effect, frames:anim.frames, delay:anim.delay }, custom: MASKS.custom ? { rows:MASKS.custom, hot:HOT.custom } : null };
+}
+const snap = () => JSON.stringify(stateObj());
+function updUR() { $('undo').disabled = hist.length < 2; $('redo').disabled = redoSt.length < 1; }
+function commit() {
+  clearTimeout(commitTimer);
+  const sn = snap();
+  if (sn !== hist[hist.length - 1]) { hist.push(sn); if (hist.length > 100) hist.shift(); redoSt.length = 0; }
+  updUR();
+}
+function commitSoon() { clearTimeout(commitTimer); commitTimer = setTimeout(commit, 400); }
+function restoreState(o) {
+  Object.assign(tar, o.t);
+  Object.assign(look, JSON.parse(JSON.stringify(o.look)));
+  anim.effect = o.anim.effect; anim.frames = o.anim.frames; anim.delay = o.anim.delay;
+  if (o.custom) { MASKS.custom = o.custom.rows; HOT.custom = o.custom.hot; } else MASKS.custom = null;
+  selSt = Math.min(selSt, look.stickers.length - 1);
+  setHex(look.ol.c1);   // also redraws
+  syncUI(); draw();
+}
+function undo() { commit(); if (hist.length > 1) { redoSt.push(hist.pop()); restoreState(JSON.parse(hist[hist.length - 1])); } updUR(); }
+function redo() { if (redoSt.length) { const st = redoSt.pop(); hist.push(st); restoreState(JSON.parse(st)); } updUR(); }
+
+// ---------- controls ----------
+const syncers = [];
 function setFill(el) { el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); }
 function setSwitch(btn, on) { btn.classList.toggle('on', on); btn.setAttribute('aria-checked', on); }
-
-Object.keys(SLIDERS).forEach(key => {
-  const [label, min, max, , host] = SLIDERS[key];
+function addSlider(host, id, label, min, max, get, set, fmt, step) {
   const d = document.createElement('div');
   d.className = 'f';
-  d.innerHTML = '<div class="fh"><span>' + label + '</span><span class="v" id="v-' + key + '"></span></div><input type="range" id="c-' + key + '" min="' + min + '" max="' + max + '" value="' + DEF[key] + '">';
+  d.innerHTML = '<div class="fh"><span>' + label + '</span><span class="v" id="v-' + id + '"></span></div><input type="range" id="c-' + id + '" min="' + min + '" max="' + max + '" step="' + (step || 1) + '">';
   $(host).appendChild(d);
-  const el = $('c-' + key);
-  el.addEventListener('input', () => { tar[key] = +el.value; $('v-' + key).textContent = fmtVal(key, el.value); setFill(el); commitSoon(); });
-});
-
-function syncUI() {
-  Object.keys(SLIDERS).forEach(key => {
-    const el = $('c-' + key);
-    el.value = tar[key];
-    $('v-' + key).textContent = fmtVal(key, el.value);
-    setFill(el);
-  });
-  $('fx').classList.toggle('on', tar.fx < 0);
-  $('fy').classList.toggle('on', tar.fy < 0);
-  setSwitch($('sw-back'), backdropOn);
-  setSwitch($('sw-out'), outlineOn);
-  setSwitch($('sw-grid'), gridOn);
-  setSwitch($('sw-hot'), hotOn);
-  $('size').value = getSize();
-  qa('#sizechips .chip').forEach(c => c.classList.toggle('on', +c.dataset.v === getSize()));
+  const el = $('c-' + id), vEl = $('v-' + id);
+  const show = () => { vEl.textContent = fmt ? fmt(+el.value) : Math.round(el.value); setFill(el); };
+  el.addEventListener('input', () => { set(+el.value); show(); commitSoon(); });
+  syncers.push(() => { el.value = get(); show(); });
+  return el;
 }
+const pct = v => Math.round(v) + '%', deg = v => Math.round(v) + '\u00b0';
+addSlider('f-image', 'zoom', 'Zoom', 10, 500, () => tar.zoom, v => { tar.zoom = v; }, pct);
+addSlider('f-image', 'rot', 'Rotate', -180, 180, () => tar.rot, v => { tar.rot = v; }, deg);
+addSlider('f-adjust', 'bri', 'Brightness', 0, 200, () => tar.bri, v => { tar.bri = v; }, pct);
+addSlider('f-adjust', 'con', 'Contrast', 0, 200, () => tar.con, v => { tar.con = v; }, pct);
+addSlider('f-adjust', 'sat', 'Saturation', 0, 200, () => tar.sat, v => { tar.sat = v; }, pct);
+addSlider('f-adjust', 'opa', 'Opacity', 10, 100, () => tar.opa, v => { tar.opa = v; }, pct);
+addSlider('f-adjust', 'pixel', 'Pixelate', 0, 100, () => tar.pixel, v => { tar.pixel = v; }, v => v === 0 ? 'Off' : Math.round(v));
+addSlider('f-outline', 'ot', 'Thickness', 1, 4, () => look.ol.t, v => { look.ol.t = v; draw(); }, v => v + ' cell' + (v > 1 ? 's' : ''));
+addSlider('f-outline2', 'oangle', 'Gradient angle', 0, 360, () => look.ol.angle, v => { look.ol.angle = v; draw(); }, deg);
+addSlider('f-anim', 'frames', 'Frames', 4, 32, () => anim.frames, v => { anim.frames = v; syncUI(); }, v => v + ' frames');
+addSlider('f-anim', 'delay', 'Speed per frame', 20, 300, () => anim.delay, v => { anim.delay = v; }, v => v + ' ms', 10);
+addSlider('f-st', 'stsize', 'Size', 10, 120, () => look.stickers[selSt] ? look.stickers[selSt].size * 100 : 40, v => { const s = look.stickers[selSt]; if (s) { s.size = v / 100; draw(); } }, v => Math.round(v) + '%');
+addSlider('f-st', 'strot', 'Rotation', -180, 180, () => look.stickers[selSt] ? look.stickers[selSt].rot : 0, v => { const s = look.stickers[selSt]; if (s) { s.rot = v; draw(); } }, deg);
 
+// shape tiles
+function drawTile(c, shape) {
+  const m = MASKS[shape];
+  const x = c.getContext('2d'), N = 38;
+  c.width = c.height = N; x.clearRect(0, 0, N, N);
+  if (!m) { x.strokeStyle = '#8a8984'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(19, 11); x.lineTo(19, 27); x.moveTo(11, 19); x.lineTo(27, 19); x.stroke(); return; }
+  const k = N / Math.max(m.length, m[0].length);
+  x.drawImage(paintCells(m, k, N, (i, j, ch) => ch === '#' ? '#f1f0ec' : ch === 'o' ? '#6e6d68' : null), 0, 0);
+}
+function buildShapeTiles() {
+  const host = $('shapes');
+  host.innerHTML = '';
+  SHAPES.forEach(sh => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'shp'; b.dataset.v = sh;
+    const c = document.createElement('canvas');
+    drawTile(c, sh);
+    const l = document.createElement('span');
+    l.textContent = sh === 'custom' && !MASKS.custom ? 'Draw / import' : SHAPE_LABEL[sh];
+    b.appendChild(c); b.appendChild(l);
+    b.onclick = () => { if (sh === 'custom' && !MASKS.custom) { openEditor(); return; } setShape(sh); };
+    host.appendChild(b);
+  });
+}
+function setShape(sh) { look.shape = sh; look.hotOv = null; syncUI(); draw(); nudge(); commitSoon(); }
+function nudge() { canvas.classList.remove('nudge'); void canvas.offsetWidth; canvas.classList.add('nudge'); }
+
+// size
 [32, 48, 64, 128, 256].forEach(v => {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'chip'; b.dataset.v = v; b.textContent = v;
-  b.onclick = () => { $('size').value = v; syncUI(); draw(); commitSoon(); };
+  b.onclick = () => { look.size = v; syncUI(); draw(); commitSoon(); };
   $('sizechips').appendChild(b);
 });
-$('size').addEventListener('input', () => { draw(); commitSoon(); });
-$('size').addEventListener('change', () => { $('size').value = getSize(); syncUI(); draw(); });
+$('size').addEventListener('input', () => { const v = Math.round(+$('size').value); if (v >= 16 && v <= 256) { look.size = v; qa('#sizechips .chip').forEach(c => c.classList.toggle('on', +c.dataset.v === v)); draw(); commitSoon(); } });
+$('size').addEventListener('change', () => { look.size = clamp(Math.round(+$('size').value) || 64, 16, 256); syncUI(); draw(); });
 
+// flips, resets, switches
 $('fx').onclick = () => { tar.fx = -tar.fx; syncUI(); commitSoon(); };
 $('fy').onclick = () => { tar.fy = -tar.fy; syncUI(); commitSoon(); };
 $('center').onclick = () => { tar.offX = tar.offY = 0; commitSoon(); };
-$('adjreset').onclick = () => { ['bri','con','sat','opa','pixel'].forEach(k => tar[k] = DEF[k]); syncUI(); commitSoon(); };
-$('sw-out').onclick = () => { outlineOn = !outlineOn; syncUI(); draw(); commitSoon(); };
-$('sw-back').onclick = () => { backdropOn = !backdropOn; syncUI(); draw(); commitSoon(); };
-$('backcol').addEventListener('input', () => { backdropOn = true; syncUI(); draw(); commitSoon(); });
+$('adjreset').onclick = () => { ['bri', 'con', 'sat', 'opa', 'pixel'].forEach(k => tar[k] = DEF[k]); syncUI(); commitSoon(); };
+$('sw-out').onclick = () => { look.outlineOn = !look.outlineOn; syncUI(); draw(); commitSoon(); };
+$('sw-back').onclick = () => { look.backdropOn = !look.backdropOn; syncUI(); draw(); commitSoon(); };
+$('backcol').addEventListener('input', () => { look.backCol = $('backcol').value; look.backdropOn = true; syncUI(); draw(); commitSoon(); });
 $('sw-grid').onclick = () => { gridOn = !gridOn; syncUI(); layoutCanvas(); };
 $('sw-hot').onclick = () => { hotOn = !hotOn; syncUI(); layoutCanvas(); };
-$('hotreset').onclick = () => { hotOv = null; draw(); commitSoon(); };
+$('hotreset').onclick = () => { look.hotOv = null; draw(); commitSoon(); };
+$('c2').addEventListener('input', () => { look.ol.c2 = $('c2').value; draw(); commitSoon(); });
 
 // segmented controls
 function setSeg(el, v) {
@@ -549,22 +1128,21 @@ function bindSeg(el, onPick) {
   el.style.setProperty('--n', btns.length);
   btns.forEach(btn => btn.addEventListener('click', () => { setSeg(el, btn.dataset.v); onPick(btn.dataset.v); }));
 }
-function nudge() { canvas.classList.remove('nudge'); void canvas.offsetWidth; canvas.classList.add('nudge'); }
-bindSeg($('cursorSeg'), v => { $('shape').value = v; draw(); nudge(); commitSoon(); });
+bindSeg($('olSeg'), v => { look.ol.style = v; syncUI(); draw(); commitSoon(); });
 bindSeg($('bgSeg'), v => { work.dataset.bg = v; });
-// Simple = the basics. Advanced = the basics plus Adjust, Backdrop and View, easing in and out.
+// Simple = the basics. Advanced = the basics plus Adjust, Backdrop, Animation and View, easing in and out.
 bindSeg($('modeSeg'), v => { const adv = v === 'adv'; $('adv').classList.toggle('open', adv); $('adv').inert = !adv; });
 
 // accordion panels
 qa('.sec').forEach(sec => { sec.querySelector('.sec-b').inert = !sec.classList.contains('open'); });
 qa('.sec-h').forEach(h => h.addEventListener('click', () => {
-  const sec = h.parentElement;
-  const open = sec.classList.toggle('open');
+  const sec = h.parentElement, open = sec.classList.toggle('open');
   sec.querySelector('.sec-b').inert = !open;
 }));
+function setCl(id, open) { const el = $(id); el.classList.toggle('open', open); el.inert = !open; }
 
 // ---------- outline color wheel ----------
-const hsv = { h: 0, s: 0, v: 0 };
+const hsv = { h:0, s:0, v:0 };
 const wheel = $('wheel'), wc = wheel.getContext('2d'), wdot = $('wdot'), WR = 88;
 function hsv2rgb(h, s, v) {
   const i = Math.floor(h * 6) % 6, f = h * 6 - Math.floor(h * 6);
@@ -575,10 +1153,7 @@ function rgb2hsv(r, g, b) {
   r /= 255; g /= 255; b /= 255;
   const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
   let h = 0;
-  if (d) {
-    if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4;
-    h /= 6; if (h < 0) h += 1;
-  }
+  if (d) { if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4; h /= 6; if (h < 0) h += 1; }
   return { h, s: mx ? d / mx : 0, v: mx };
 }
 const toHex = (r, g, b) => '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -589,14 +1164,14 @@ function drawWheel() {
     if (d > r) continue;
     const [R, G, B] = hsv2rgb((Math.atan2(dy, dx) / (2 * Math.PI) + 1) % 1, Math.min(1, d / r), 1);
     const k = (y * W + x) * 4;
-    id.data[k] = R; id.data[k+1] = G; id.data[k+2] = B; id.data[k+3] = Math.round(Math.min(1, r - d) * 255);
+    id.data[k] = R; id.data[k + 1] = G; id.data[k + 2] = B; id.data[k + 3] = Math.round(Math.min(1, r - d) * 255);
   }
   wc.putImageData(id, 0, 0);
 }
 function setField(el, v) { if (document.activeElement !== el) el.value = v; }
 function applyColor() {
   const [r, g, b] = hsv2rgb(hsv.h, hsv.s, hsv.v), hx = toHex(r, g, b);
-  $('outline').value = hx;
+  look.ol.c1 = hx;
   $('swatchdot').style.background = hx;
   setField($('hexin'), hx); setField($('cr'), r); setField($('cg'), g); setField($('cb'), b);
   $('bright').value = Math.round(hsv.v * 100);
@@ -617,7 +1192,7 @@ function setHex(str) {
   const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(str.trim());
   if (!m) return;
   let h = m[1]; if (h.length === 3) h = h.split('').map(c => c + c).join('');
-  setRGB(parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16));
+  setRGB(parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16));
 }
 let picking = false;
 function pickAt(e) {
@@ -632,23 +1207,72 @@ wheel.addEventListener('pointerdown', e => { picking = true; wheel.setPointerCap
 wheel.addEventListener('pointermove', e => { if (picking) pickAt(e); });
 wheel.addEventListener('pointerup', () => { picking = false; });
 $('bright').addEventListener('input', () => { hsv.v = $('bright').value / 100; applyColor(); commitSoon(); });
-['cr','cg','cb'].forEach(id => $(id).addEventListener('input', () => {
-  const v = ['cr','cg','cb'].map(i => $(i).value);
+['cr', 'cg', 'cb'].forEach(id => $(id).addEventListener('input', () => {
+  const v = ['cr', 'cg', 'cb'].map(i => $(i).value);
   if (v.some(x => x === '')) return;
-  setRGB(...v.map(x => Math.max(0, Math.min(255, Math.round(+x))))); commitSoon();
+  setRGB(...v.map(x => clamp(Math.round(+x), 0, 255))); commitSoon();
 }));
 $('hexin').addEventListener('input', () => { setHex($('hexin').value); commitSoon(); });
 $('hexin').addEventListener('blur', () => applyColor());
-['#000000','#ffffff','#ff453a','#ff9f0a','#ffd60a','#32d74b','#0a84ff','#bf5af2'].forEach(c => {
+['#000000', '#ffffff', '#ff453a', '#ff9f0a', '#ffd60a', '#32d74b', '#0a84ff', '#bf5af2'].forEach(c => {
   const b = document.createElement('button');
   b.type = 'button'; b.style.background = c; b.setAttribute('aria-label', c);
   b.onclick = () => { setHex(c); commitSoon(); };
   $('presets').appendChild(b);
 });
 
+// ---------- stickers ----------
+const EMOJI = ['\u{1F60E}', '\u{1F525}', '\u2B50', '\u2764\uFE0F', '\u2728', '\u{1F451}', '\u{1F3AE}', '\u{1F308}', '\u{1F480}', '\u{1F355}', '\u26A1', '\u{1F33F}'];
+EMOJI.forEach(e => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'emo'; b.textContent = e;
+  b.onclick = () => addSticker({ kind:'emoji', text:e, x:.72, y:.7, size:.4, rot:0, color:'#ffffff' });
+  $('emojis').appendChild(b);
+});
+function addSticker(st) {
+  if (!img) { toast('Open an image first'); return; }
+  if (look.stickers.length >= 12) { toast('That is plenty of stickers'); return; }
+  look.stickers.push(st); selSt = look.stickers.length - 1;
+  syncUI(); draw(); commitSoon();
+}
+$('stadd').onclick = () => {
+  const t = $('sttext').value.trim();
+  if (!t) return;
+  addSticker({ kind:'text', text:t, x:.5, y:.62, size:.34, rot:0, color:$('stcolor').value });
+  $('sttext').value = '';
+};
+$('sttext').addEventListener('keydown', e => { if (e.key === 'Enter') $('stadd').click(); });
+$('stcolor').addEventListener('input', () => { const s = look.stickers[selSt]; if (s && s.kind === 'text') { s.color = $('stcolor').value; draw(); commitSoon(); } });
+$('stdel').onclick = () => removeSticker();
+function removeSticker() { if (selSt < 0) return; look.stickers.splice(selSt, 1); selSt = Math.min(selSt, look.stickers.length - 1); syncUI(); draw(); commitSoon(); }
+function renderStickerList() {
+  const box = $('stlist');
+  box.innerHTML = '';
+  look.stickers.forEach((st, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip stc' + (i === selSt ? ' on' : ''); b.textContent = st.text;
+    b.onclick = () => { selSt = selSt === i ? -1 : i; syncUI(); layoutCanvas(); };
+    box.appendChild(b);
+  });
+  $('stcount').textContent = look.stickers.length;
+  setCl('selcl', selSt >= 0 && !!look.stickers[selSt]);
+  const st = look.stickers[selSt];
+  if (st) $('stcolor').value = st.color;
+}
+
+// ---------- animation panel ----------
+Object.keys(EFFECT_LABEL).forEach(k => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip'; b.dataset.v = k; b.textContent = EFFECT_LABEL[k];
+  b.onclick = () => { anim.effect = k; if (k !== 'none') anim.playing = true; else if (!anim.gif) anim.playing = false; syncUI(); draw(); commitSoon(); };
+  $('fxlist').appendChild(b);
+});
+$('sw-play').onclick = () => { anim.playing = !anim.playing; if (!anim.playing) { phase = 0; gifIdx = 0; draw(); } syncUI(); };
+$('gifclear').onclick = () => { if (anim.gif) { img = anim.gif.frames[0].canvas; anim.gif = null; anim.playing = anim.effect !== 'none'; gifIdx = 0; syncUI(); draw(); } };
+
 // ---------- tools ----------
-const TOOLNAMES = { move:'Move image', hotspot:'Click point', eyedrop:'Eyedropper', test:'Test cursor' };
-const TOOLCURSOR = { move:'grab', hotspot:'crosshair', eyedrop:'crosshair', test:'default' };
+const TOOLNAMES = { move:'Move image', hotspot:'Click point', sticker:'Stickers', eyedrop:'Eyedropper', test:'Test cursor' };
+const TOOLCURSOR = { move:'grab', hotspot:'crosshair', sticker:'default', eyedrop:'crosshair', test:'default' };
 function setTool(t) {
   tool = t;
   qa('.tool').forEach(b => b.classList.toggle('on', b.dataset.t === t));
@@ -658,37 +1282,59 @@ function setTool(t) {
 }
 qa('.tool').forEach(b => b.addEventListener('click', () => setTool(b.dataset.t)));
 
-function canvasPoint(e) {
+function canvasPos(e) {
   const r = canvas.getBoundingClientRect(), s = canvas.width;
-  return [Math.max(0, Math.min(s - 1, Math.floor((e.clientX - r.left) / r.width * s))), Math.max(0, Math.min(s - 1, Math.floor((e.clientY - r.top) / r.height * s)))];
+  return [(e.clientX - r.left) / r.width * s, (e.clientY - r.top) / r.height * s];
+}
+function canvasCell(e) { const [x, y] = canvasPos(e), s = canvas.width; return [clamp(Math.floor(x), 0, s - 1), clamp(Math.floor(y), 0, s - 1)]; }
+function hitSticker(px, py) {
+  const s = canvas.width;
+  for (let i = look.stickers.length - 1; i >= 0; i--) {
+    const st = look.stickers[i], b = stickerBox(st, s), a = -st.rot * Math.PI / 180;
+    const dx = px - st.x * s, dy = py - st.y * s, lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a);
+    const pad = Math.max(1.5, s * 0.04);
+    if (Math.abs(lx) <= b.w / 2 + pad && Math.abs(ly) <= b.h / 2 + pad) return i;
+  }
+  return -1;
 }
 let drag = null;
 canvas.addEventListener('pointerdown', e => {
   if (!img) return;
   if (tool === 'move') {
-    drag = { x: e.clientX, y: e.clientY, ox: tar.offX, oy: tar.offY };
+    drag = { x:e.clientX, y:e.clientY, ox:tar.offX, oy:tar.offY };
     canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing';
   } else if (tool === 'hotspot') {
-    drag = { hot: true }; canvas.setPointerCapture(e.pointerId);
-    const [x, y] = canvasPoint(e); hotOv = [x / canvas.width, y / canvas.height]; layoutCanvas();
+    drag = { hot:true }; canvas.setPointerCapture(e.pointerId);
+    const [x, y] = canvasCell(e); look.hotOv = [x / canvas.width, y / canvas.height]; layoutCanvas();
   } else if (tool === 'eyedrop') {
-    const [x, y] = canvasPoint(e), px = ctx.getImageData(x, y, 1, 1).data;
+    const [x, y] = canvasCell(e), px = ctx.getImageData(x, y, 1, 1).data;
     if (px[3] > 10) { setHex(toHex(px[0], px[1], px[2])); commitSoon(); toast('Outline color picked'); }
+  } else if (tool === 'sticker') {
+    const [px, py] = canvasPos(e), i = hitSticker(px, py);
+    selSt = i; syncUI(); layoutCanvas();
+    if (i >= 0) { const st = look.stickers[i]; drag = { st:true, dx:px - st.x * canvas.width, dy:py - st.y * canvas.width }; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'move'; }
   }
 });
 canvas.addEventListener('pointermove', e => {
   if (!drag) return;
-  if (drag.hot) { const [x, y] = canvasPoint(e); hotOv = [x / canvas.width, y / canvas.height]; layoutCanvas(); return; }
+  if (drag.hot) { const [x, y] = canvasCell(e); look.hotOv = [x / canvas.width, y / canvas.height]; layoutCanvas(); return; }
+  if (drag.st) {
+    const st = look.stickers[selSt], s = canvas.width, [px, py] = canvasPos(e);
+    if (st) { st.x = clamp((px - drag.dx) / s, -0.1, 1.1); st.y = clamp((py - drag.dy) / s, -0.1, 1.1); draw(); }
+    return;
+  }
   const r = canvas.getBoundingClientRect();
   tar.offX = drag.ox + (e.clientX - drag.x) / r.width;
   tar.offY = drag.oy + (e.clientY - drag.y) / r.height;
 });
 canvas.addEventListener('pointerup', () => { if (drag) commitSoon(); drag = null; canvas.style.cursor = TOOLCURSOR[tool]; });
-// scroll anywhere in the workspace to zoom the image, double click to recenter it
+// scroll to zoom the image (or resize the selected sticker with the sticker tool); double click recenters
 work.addEventListener('wheel', e => {
   if (!img) return;
   e.preventDefault();
-  tar.zoom = Math.min(500, Math.max(10, tar.zoom * Math.exp(-e.deltaY * 0.0015)));
+  const f = Math.exp(-e.deltaY * 0.0015);
+  if (tool === 'sticker' && look.stickers[selSt]) { const st = look.stickers[selSt]; st.size = clamp(st.size * f, 0.1, 1.2); syncUI(); draw(); }
+  else tar.zoom = clamp(tar.zoom * f, 10, 500);
   syncUI(); commitSoon();
 }, { passive: false });
 canvas.addEventListener('dblclick', () => { if (tool === 'move') { tar.offX = tar.offY = 0; tar.zoom = 100; syncUI(); commitSoon(); } });
@@ -699,7 +1345,7 @@ $('vzp').onclick = () => { viewZoom = STEPS.find(v => v > curScale + 0.01) || ST
 $('vzm').onclick = () => { const p = [...STEPS].reverse().find(v => v < curScale - 0.01); viewZoom = p || 1; layoutCanvas(); };
 $('vzf').onclick = () => { viewZoom = 0; layoutCanvas(); };
 
-// ---------- opening files ----------
+// ---------- file opening ----------
 const file = $('file');
 $('open').onclick = () => file.click();
 $('open2').onclick = () => file.click();
@@ -707,49 +1353,197 @@ file.onchange = () => { load(file.files[0]); file.value = ''; };
 work.addEventListener('dragover', e => { e.preventDefault(); work.classList.add('over'); });
 work.addEventListener('dragleave', () => work.classList.remove('over'));
 work.addEventListener('drop', e => { e.preventDefault(); work.classList.remove('over'); load(e.dataTransfer.files[0]); });
-$('dl').onclick = makeCur;
-
-// ---------- undo / redo ----------
-const hist = [], redoSt = [];
-let commitTimer;
-function snap() {
-  return JSON.stringify({ t: { ...tar }, shape: $('shape').value, size: getSize(), out: $('outline').value, back: $('backcol').value, bo: backdropOn, oo: outlineOn, hot: hotOv });
-}
-function updUR() { $('undo').disabled = hist.length < 2; $('redo').disabled = redoSt.length < 1; }
-function commit() {
-  clearTimeout(commitTimer);
-  const sn = snap();
-  if (sn !== hist[hist.length - 1]) { hist.push(sn); if (hist.length > 100) hist.shift(); redoSt.length = 0; }
-  updUR();
-}
-function commitSoon() { clearTimeout(commitTimer); commitTimer = setTimeout(commit, 400); }
-function restore(str) {
-  const o = JSON.parse(str);
-  Object.assign(tar, o.t);
-  $('shape').value = o.shape; setSeg($('cursorSeg'), o.shape);
-  $('size').value = o.size; $('backcol').value = o.back;
-  backdropOn = o.bo; outlineOn = o.oo; hotOv = o.hot;
-  syncUI(); setHex(o.out);
-}
-function undo() { commit(); if (hist.length > 1) { redoSt.push(hist.pop()); restore(hist[hist.length - 1]); } updUR(); }
-function redo() { if (redoSt.length) { const st = redoSt.pop(); hist.push(st); restore(st); } updUR(); }
+$('dl').onclick = exportCur;
+$('exp-cur').onclick = exportCur;
+$('exp-ani').onclick = exportAni;
+$('exp-pack').onclick = exportPack;
 $('undo').onclick = undo;
 $('redo').onclick = redo;
 
+// ---------- custom shape editor ----------
+const EDN = 24, edC = $('edCanvas'), edx = edC.getContext('2d');
+let edGrid = Array.from({ length: EDN }, () => new Array(EDN).fill(0)), edPaint = null;
+function drawEd() {
+  const c = edC.width / EDN;
+  edx.clearRect(0, 0, edC.width, edC.height);
+  edx.fillStyle = '#16161a'; edx.fillRect(0, 0, edC.width, edC.height);
+  for (let y = 0; y < EDN; y++) for (let x = 0; x < EDN; x++) { if (edGrid[y][x]) { edx.fillStyle = '#f1f0ec'; edx.fillRect(x * c, y * c, c, c); } }
+  edx.strokeStyle = 'rgba(255,255,255,.07)'; edx.lineWidth = 1;
+  for (let i = 0; i <= EDN; i++) { edx.beginPath(); edx.moveTo(i * c + .5, 0); edx.lineTo(i * c + .5, edC.height); edx.moveTo(0, i * c + .5); edx.lineTo(edC.width, i * c + .5); edx.stroke(); }
+}
+function edCell(e) { const r = edC.getBoundingClientRect(); return [clamp(Math.floor((e.clientX - r.left) / r.width * EDN), 0, EDN - 1), clamp(Math.floor((e.clientY - r.top) / r.height * EDN), 0, EDN - 1)]; }
+edC.addEventListener('pointerdown', e => { const [x, y] = edCell(e); edPaint = edGrid[y][x] ? 0 : 1; edGrid[y][x] = edPaint; edC.setPointerCapture(e.pointerId); drawEd(); });
+edC.addEventListener('pointermove', e => { if (edPaint === null) return; const [x, y] = edCell(e); if (edGrid[y][x] !== edPaint) { edGrid[y][x] = edPaint; drawEd(); } });
+edC.addEventListener('pointerup', () => { edPaint = null; });
+function openEditor() {
+  if (MASKS.custom) { // load current custom shape into the grid, centered
+    edGrid = Array.from({ length: EDN }, () => new Array(EDN).fill(0));
+    const m = MASKS.custom, ox = Math.floor((EDN - m[0].length) / 2), oy = Math.floor((EDN - m.length) / 2);
+    m.forEach((r, y) => [...r].forEach((ch, x) => { if (ch !== '.' && y + oy >= 0 && x + ox >= 0 && y + oy < EDN && x + ox < EDN) edGrid[y + oy][x + ox] = 1; }));
+  }
+  drawEd(); $('shapeEd').classList.add('open'); $('shapeEd').inert = false;
+}
+function closeEditor() { $('shapeEd').classList.remove('open'); $('shapeEd').inert = true; }
+$('editShape').onclick = openEditor;
+$('edCancel').onclick = closeEditor;
+$('edClear').onclick = () => { edGrid = Array.from({ length: EDN }, () => new Array(EDN).fill(0)); drawEd(); };
+$('edMirror').onclick = () => { edGrid = edGrid.map(r => r.slice().reverse()); drawEd(); };
+$('edInvert').onclick = () => { edGrid = edGrid.map(r => r.map(v => v ? 0 : 1)); drawEd(); };
+$('edImport').onclick = () => $('edFile').click();
+$('edFile').onchange = () => {
+  const f = $('edFile').files[0]; $('edFile').value = '';
+  if (!f || !f.type.startsWith('image/')) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    const i = new Image();
+    i.onload = () => {
+      const c = document.createElement('canvas'), W = Math.min(256, i.width), H = Math.round(i.height * W / i.width) || 1;
+      c.width = W; c.height = H;
+      c.getContext('2d').drawImage(i, 0, 0, W, H);
+      const body = trimBody(bodyFromRGBA(c.getContext('2d').getImageData(0, 0, W, H).data, W, H, EDN));
+      edGrid = Array.from({ length: EDN }, () => new Array(EDN).fill(0));
+      if (body) { const oy = Math.floor((EDN - body.length) / 2), ox = Math.floor((EDN - body[0].length) / 2); body.forEach((r, y) => r.forEach((v, x) => { if (v && y + oy < EDN && x + ox < EDN) edGrid[y + oy][x + ox] = 1; })); }
+      drawEd(); toast('Silhouette imported. Tidy it up, then use it.');
+    };
+    i.src = fr.result;
+  };
+  fr.readAsDataURL(f);
+};
+$('edApply').onclick = () => {
+  const body = trimBody(edGrid);
+  if (!body || body.length < 3 || body[0].length < 3) { toast('Draw a slightly bigger shape first'); return; }
+  const rows = rowsFromBody(body);
+  MASKS.custom = rows;
+  let hot = [0, 0];
+  outer: for (let y = 0; y < rows.length; y++) for (let x = 0; x < rows[y].length; x++) if (rows[y][x] !== '.') { hot = [x, y]; break outer; }
+  HOT.custom = hot;
+  look.shape = 'custom'; look.hotOv = null;
+  closeEditor(); buildShapeTiles(); syncUI(); draw(); nudge(); commit();
+  toast('Custom shape ready. Use the Click point tool to move where it clicks.');
+};
+
+// ---------- gallery (saved in this browser) ----------
+const DB = {
+  _db: null,
+  open() {
+    return new Promise((res, rej) => {
+      if (this._db) return res(this._db);
+      if (!window.indexedDB) return rej(new Error('no storage'));
+      const r = indexedDB.open('cursorfy', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('designs', { keyPath:'id' });
+      r.onsuccess = () => { this._db = r.result; res(r.result); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+  async all() { const db = await this.open(); return new Promise((res, rej) => { const q = db.transaction('designs').objectStore('designs').getAll(); q.onsuccess = () => res(q.result || []); q.onerror = () => rej(q.error); }); },
+  async put(rec) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('designs', 'readwrite'); t.objectStore('designs').put(rec); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); },
+  async del(id) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('designs', 'readwrite'); t.objectStore('designs').delete(id); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); }
+};
+function srcDataURL() {
+  const s = baseSource(), sc = Math.min(1, 360 / Math.max(s.width, s.height)), c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(s.width * sc)); c.height = Math.max(1, Math.round(s.height * sc));
+  c.getContext('2d').drawImage(s, 0, 0, c.width, c.height);
+  return c.toDataURL('image/png');
+}
+async function saveDesign() {
+  if (!img) { toast('Open an image first'); return; }
+  try {
+    const items = await DB.all();
+    const rec = {
+      id: 'd' + Date.now() + Math.random().toString(36).slice(2, 6), name: 'Cursor ' + (items.length + 1), ts: Date.now(),
+      thumb: renderCursor(look, { ...tar }, baseSource()).toDataURL('image/png'),
+      cur: curBytesFor(look, { ...tar }, baseSource()),
+      src: srcDataURL(), gif: anim.gif && anim.gif.bytes.length < 2.5e6 ? anim.gif.bytes : null,
+      state: stateObj()
+    };
+    await DB.put(rec);
+    toast('Saved to your gallery');
+    if ($('gallery').classList.contains('open')) renderGallery();
+  } catch (e) { toast('Gallery is not available in this browser'); }
+}
+async function renderGallery() {
+  const grid = $('galGrid');
+  let items = [];
+  try { items = await DB.all(); } catch (e) { $('galEmpty').textContent = 'Saving is not available here. Open the site from your GitHub Pages link and it will work.'; }
+  items.sort((a, b) => b.ts - a.ts);
+  $('galCount').textContent = items.length + (items.length === 1 ? ' design' : ' designs');
+  grid.innerHTML = '';
+  $('galEmpty').style.display = items.length ? 'none' : 'block';
+  items.forEach((rec, i) => {
+    const card = document.createElement('div');
+    card.className = 'gcard';
+    card.style.setProperty('--d', (i * 45) + 'ms');
+    card.innerHTML = '<button class="gthumb" type="button" aria-label="Open design"><img alt=""></button><input class="gname" maxlength="24" aria-label="Design name"><div class="gact"><button type="button" class="link gdl">Download .cur</button><button type="button" class="link gx">Delete</button></div>';
+    card.querySelector('img').src = rec.thumb;
+    const nm = card.querySelector('.gname'); nm.value = rec.name;
+    nm.addEventListener('change', async () => { rec.name = nm.value.trim() || rec.name; await DB.put(rec); });
+    card.querySelector('.gthumb').onclick = () => loadDesign(rec);
+    card.querySelector('.gdl').onclick = () => { saveBytes((rec.name || 'cursor').replace(/[^\w-]+/g, '_') + '.cur', rec.cur, 'application/octet-stream'); toast('Saved ' + rec.name); };
+    card.querySelector('.gx').onclick = async () => { card.classList.add('gone'); await DB.del(rec.id); setTimeout(renderGallery, 350); };
+    grid.appendChild(card);
+  });
+}
+async function loadDesign(rec) {
+  closeGallery();
+  try {
+    if (rec.gif) setGifSource(rec.gif, rec.name); else await setStaticSource(rec.src, rec.name);
+  } catch (e) { await setStaticSource(rec.src, rec.name); }
+  restoreState(rec.state);
+  Object.assign(cur, tar);
+  buildShapeTiles(); syncUI(); draw(); commit();
+  toast('Opened ' + rec.name);
+}
+function openGallery() { renderGallery(); $('gallery').classList.add('open'); $('gallery').inert = false; }
+function closeGallery() { $('gallery').classList.remove('open'); $('gallery').inert = true; }
+$('galBtn').onclick = openGallery;
+$('galClose').onclick = closeGallery;
+$('galSave').onclick = saveDesign;
+$('saveBtn').onclick = saveDesign;
+$('gallery').addEventListener('pointerdown', e => { if (e.target === $('gallery')) closeGallery(); });
+$('shapeEd').addEventListener('pointerdown', e => { if (e.target === $('shapeEd')) closeEditor(); });
+
+// ---------- keeping every control in sync with the state ----------
+function syncUI() {
+  syncers.forEach(f => f());
+  qa('#shapes .shp').forEach(b => b.classList.toggle('on', b.dataset.v === look.shape));
+  $('editShape').style.display = MASKS.custom ? 'inline' : 'none';
+  $('fx').classList.toggle('on', tar.fx < 0);
+  $('fy').classList.toggle('on', tar.fy < 0);
+  setSwitch($('sw-back'), look.backdropOn); $('backcol').value = look.backCol;
+  setSwitch($('sw-out'), look.outlineOn);
+  setSwitch($('sw-grid'), gridOn); setSwitch($('sw-hot'), hotOn);
+  setSwitch($('sw-play'), anim.playing);
+  $('size').value = look.size;
+  qa('#sizechips .chip').forEach(c => c.classList.toggle('on', +c.dataset.v === look.size));
+  setSeg($('olSeg'), look.ol.style);
+  setCl('o2cl', look.ol.style !== 'solid');
+  $('c2').value = look.ol.c2;
+  $('angrow').style.display = look.ol.style === 'gradient' ? 'block' : 'none';
+  qa('#fxlist .chip').forEach(c => c.classList.toggle('on', c.dataset.v === anim.effect));
+  $('gifrow').style.display = anim.gif ? 'flex' : 'none';
+  $('gifn').textContent = anim.gif ? anim.gif.frames.length + ' frames loaded' : '';
+  $('exp-ani').disabled = !aniPlan();
+  $('exp-cur').disabled = $('exp-pack').disabled = !img;
+  renderStickerList();
+}
+
+// ---------- keyboard ----------
 document.addEventListener('keydown', e => {
   const tg = e.target, typing = tg.tagName === 'TEXTAREA' || (tg.tagName === 'INPUT' && (tg.type === 'text' || tg.type === 'number'));
-  if (e.key === 'Escape') return;
+  if (e.key === 'Escape') { closeGallery(); closeEditor(); return; }
   const mod = e.ctrlKey || e.metaKey;
   if (mod && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if (mod && e.key.toLowerCase() === 'y' && !typing) { e.preventDefault(); redo(); return; }
   if (typing || mod || e.altKey) return;
   const k = e.key.toLowerCase();
-  if (k === 'v') setTool('move'); else if (k === 'h') setTool('hotspot'); else if (k === 'i') setTool('eyedrop'); else if (k === 't') setTool('test');
+  if (k === 'v') setTool('move'); else if (k === 'h') setTool('hotspot'); else if (k === 's') setTool('sticker');
+  else if (k === 'i') setTool('eyedrop'); else if (k === 't') setTool('test');
   else if (k === '0') { viewZoom = 0; layoutCanvas(); }
+  else if ((e.key === 'Delete' || e.key === 'Backspace') && selSt >= 0) { e.preventDefault(); removeSticker(); }
 });
 
-// ---------- smooth easing loop: every animated value glides toward its target ----------
-function tick() {
+// ---------- main loop: eases values and plays the animation preview ----------
+function tick(now) {
   let moving = false;
   for (const k in DEF) {
     const d = tar[k] - cur[k];
@@ -758,16 +1552,29 @@ function tick() {
     cur[k] = Math.abs(d) > eps ? cur[k] + d * 0.18 : tar[k];
     moving = true;
   }
+  if (anim.playing && img && (anim.effect !== 'none' || anim.gif)) {
+    if (anim.effect !== 'none') { const per = anim.frames * anim.delay; phase = (now % per) / per; }
+    if (anim.gif) {
+      const total = anim.gif.frames.reduce((a, f) => a + f.delay, 0);
+      let t = now % total, i = 0;
+      while (i < anim.gif.frames.length - 1 && t >= anim.gif.frames[i].delay) { t -= anim.gif.frames[i].delay; i++; }
+      gifIdx = i;
+    }
+    moving = true;
+  }
   if (moving) draw();
   requestAnimationFrame(tick);
 }
 
 // ---------- start ----------
 drawWheel();
+buildShapeTiles();
+$('gallery').inert = true; $('shapeEd').inert = true; $('o2cl').inert = true; $('selcl').inert = true;
 syncUI();
 applyColor();      // also draws
 commit();
 requestAnimationFrame(tick);
+
 </script>
 </body>
 </html>
